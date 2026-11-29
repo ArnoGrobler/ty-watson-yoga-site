@@ -6,6 +6,13 @@ edit + deploys**. Ty never has to touch code.
 > Not real security. Everything runs in the browser, so the student email lists
 > are visible in the page source. It's a gentle gate to keep pages private, not a lock.
 
+> **Status, 29 November 2026:** the four 2026 rooms were closed and removed, and
+> the dashboard no longer has a password or member lists. To build a 2027 room,
+> start from `commonroom/autumn-series-2026/index.html` in the git history (it
+> stores emails as salted hashes). Rules for new rooms: no plain student emails,
+> no shared master password in the code, fresh Zoom links each season. The rest
+> of this guide describes the 2026 setup and is kept for reference.
+
 ---
 
 ## What exists today
