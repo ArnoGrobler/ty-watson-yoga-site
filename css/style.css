@@ -1738,3 +1738,26 @@ html.is-locked .c-lock {
   .c-seasons .c-upcoming__month,
   .c-summer .c-seasons .c-upcoming__month { font-size: 13px; }
 }
+
+/* ---------- Seasonal Series: structure & spacing pass ----------
+   Sections under small headings (Who it's for / The series includes /
+   2027 seasons / How it works), one "when" line above the season boxes,
+   and slightly tighter body text. */
+.c-summer > .c-summer__lead,
+.c-how > .c-summer__lead { margin-top: 2.4em; }
+.c-summer .c-summer__when {
+  margin: 0 0 1em;
+  font-size: calc(var(--fs) * .94);
+  opacity: .85;
+}
+.c-summer:not(.is-locked) .c-reg:not(.is-open):not(.is-done) .c-reg-fallback { margin-top: 1em; }
+.c-how { margin-top: 1.2em; }
+.c-how p { margin-bottom: .9em; }
+.c-how .c-summer__notes { margin-bottom: 0; }
+
+.c-summer p:not(.c-summer__meta):not(.c-summer__lead):not(.c-summer__price):not(.c-ask__lead):not(.c-ask__q):not(.c-summer__when),
+.c-summer .c-summer__list li { line-height: 1.6em; letter-spacing: .02em; }
+@media screen and (max-width: 767px) {
+  .c-summer p:not(.c-summer__meta):not(.c-summer__lead):not(.c-summer__price):not(.c-ask__lead):not(.c-ask__q):not(.c-summer__when),
+  .c-summer .c-summer__list li { line-height: 1.6em; letter-spacing: .02em; }
+}
