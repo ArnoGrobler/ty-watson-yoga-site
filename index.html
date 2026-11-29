@@ -15,7 +15,7 @@
   <link rel="icon" href="assets/strap.png" type="image/png">
   <link rel="shortcut icon" href="assets/strap.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/strap.png">
-  <link rel="stylesheet" href="css/style.css?v=49">
+  <link rel="stylesheet" href="css/style.css?v=50">
 
   <!-- ============================================================
        WORK-IN-PROGRESS LOCK
@@ -179,8 +179,10 @@
                   <p class="c-reg-error" id="reg-error" hidden>Something went wrong sending that. Please email <a class="c-help-link" href="mailto:tyrone13watson@gmail.com?subject=Seasonal%20Series%202027&amp;body=I%20would%20like%20to%20be%20part%20of%20the%20seasonal%20series%20for%202027">tyrone13watson@gmail.com</a> instead.</p>
                 </form>
 
-                <div class="c-reg-done" id="reg-done">
-                  <p><strong>Thanks, I've got your details.</strong><br>I'll be in touch soon with next steps.</p>
+                <div class="c-reg-done" id="reg-done" role="status" tabindex="-1">
+                  <p class="c-reg-done__title"><span class="c-pill__dot"></span>Registration received</p>
+                  <p class="c-reg-done__seasons" id="reg-done-seasons" hidden></p>
+                  <p>Thanks, I've got your details. I'll be in touch soon with next steps and payment details to confirm your place.</p>
                 </div>
 
                 <p class="c-reg-fallback">For additional info, write to <a class="c-help-link" href="mailto:tyrone13watson@gmail.com?subject=Seasonal%20Series%202027">tyrone13watson@gmail.com</a></p>
@@ -507,6 +509,6 @@
     </div>
   </div>
 
-  <script src="js/main.js?v=12"></script>
+  <script src="js/main.js?v=13"></script>
 </body>
 </html>
