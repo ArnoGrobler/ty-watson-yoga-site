@@ -1761,3 +1761,11 @@ html.is-locked .c-lock {
   .c-summer p:not(.c-summer__meta):not(.c-summer__lead):not(.c-summer__price):not(.c-ask__lead):not(.c-ask__q):not(.c-summer__when),
   .c-summer .c-summer__list li { line-height: 1.6em; letter-spacing: .02em; }
 }
+
+/* ---------- One colour per season, as a thin left margin ----------
+   Winter navy, Spring cherry blossom, Summer forest, Autumn deep burgundy. */
+.c-seasons .c-upcoming-block { border-left-width: 3px; }
+.c-seasons .c-upcoming-block:nth-child(1) { border-left-color: #1f3a6e; }
+.c-seasons .c-upcoming-block:nth-child(2) { border-left-color: #e48ea6; }
+.c-seasons .c-upcoming-block:nth-child(3) { border-left-color: #2f5a3a; }
+.c-seasons .c-upcoming-block:nth-child(4) { border-left-color: #6e1a2e; }
