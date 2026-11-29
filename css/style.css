@@ -1763,9 +1763,9 @@ html.is-locked .c-lock {
 }
 
 /* ---------- One colour per season, as a thin left margin ----------
-   Winter navy, Spring cherry blossom, Summer forest, Autumn deep burgundy. */
+   One very dark indigo (#1e2b4d) for every season. */
 .c-seasons .c-upcoming-block { border-left-width: 3px; }
-.c-seasons .c-upcoming-block:nth-child(1) { border-left-color: #1f3a6e; }
-.c-seasons .c-upcoming-block:nth-child(2) { border-left-color: #c9607f; }
-.c-seasons .c-upcoming-block:nth-child(3) { border-left-color: #2f5a3a; }
-.c-seasons .c-upcoming-block:nth-child(4) { border-left-color: #6e1a2e; }
+.c-seasons .c-upcoming-block:nth-child(1) { border-left-color: #1e2b4d; }
+.c-seasons .c-upcoming-block:nth-child(2) { border-left-color: #1e2b4d; }
+.c-seasons .c-upcoming-block:nth-child(3) { border-left-color: #1e2b4d; }
+.c-seasons .c-upcoming-block:nth-child(4) { border-left-color: #1e2b4d; }
