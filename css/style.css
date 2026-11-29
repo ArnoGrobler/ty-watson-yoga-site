@@ -1766,6 +1766,6 @@ html.is-locked .c-lock {
    Winter navy, Spring cherry blossom, Summer forest, Autumn deep burgundy. */
 .c-seasons .c-upcoming-block { border-left-width: 3px; }
 .c-seasons .c-upcoming-block:nth-child(1) { border-left-color: #1f3a6e; }
-.c-seasons .c-upcoming-block:nth-child(2) { border-left-color: #e48ea6; }
+.c-seasons .c-upcoming-block:nth-child(2) { border-left-color: #c9607f; }
 .c-seasons .c-upcoming-block:nth-child(3) { border-left-color: #2f5a3a; }
 .c-seasons .c-upcoming-block:nth-child(4) { border-left-color: #6e1a2e; }
