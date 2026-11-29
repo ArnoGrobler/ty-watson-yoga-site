@@ -43,7 +43,7 @@
 
     // The seasonal series tab always opens on the detail view; size the slider
     // now that the panel is visible.
-    if (name === "autumn-series") {
+    if (name === "seasonal-series") {
       var vp = document.getElementById("series-viewport");
       if (vp) {
         vp.classList.remove("is-archive");
@@ -128,7 +128,7 @@
     track.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
     // the seasonal tab may be hidden on load, so re-check when it's opened
-    document.querySelectorAll('button[data-tab="autumn-series"]').forEach(function (b) {
+    document.querySelectorAll('button[data-tab="seasonal-series"]').forEach(function (b) {
       b.addEventListener("click", function () { requestAnimationFrame(update); });
     });
     if (document.fonts) document.fonts.ready.then(update);
@@ -453,6 +453,8 @@
     });
 
     var initial = (location.hash || "").replace("#", "");
+    // old links used #autumn-series; send them to the renamed tab
+    if (initial === "autumn-series") initial = "seasonal-series";
     activate(initial || DEFAULT_TAB);
 
     initLock();

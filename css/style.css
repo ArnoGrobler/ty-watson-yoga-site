@@ -999,6 +999,9 @@ textarea.c-reg-input { resize: vertical; min-height: 84px; }
 }
 .c-reg-check input { width: 16px; height: 16px; margin: 0; accent-color: var(--black); }
 .c-reg-check span { opacity: .55; }
+.c-reg-terms { margin: .2em 0 1em; gap: 0; }
+.c-reg-terms input { margin-right: .6em; }
+.c-reg-terms a { color: inherit; margin-left: .3em; }
 .c-summer .c-reg-note { margin: .4em 0 0; opacity: .55; font-size: 15px; line-height: 1.5; }
 
 /* the 2027 season boxes sit inside the text column */
