@@ -240,8 +240,23 @@
         .then(function (r) { return r.json(); })
         .then(function (data) {
           if (data && (data.success === "true" || data.success === true)) {
+            // say which seasons they chose, then bring the confirmation into view
+            var picked = [];
+            form.querySelectorAll("input[data-season]:checked").forEach(function (box) {
+              picked.push(box.getAttribute("name"));
+            });
+            var seasonsLine = document.getElementById("reg-done-seasons");
+            if (seasonsLine && picked.length) {
+              seasonsLine.textContent = picked.join(" · ");
+              seasonsLine.hidden = false;
+            }
             reg.classList.add("is-done");
             seriesSetHeight();
+            var done = document.getElementById("reg-done");
+            if (done) {
+              done.scrollIntoView({ behavior: "smooth", block: "center" });
+              try { done.focus({ preventScroll: true }); } catch (e) {}
+            }
           } else {
             throw new Error("not confirmed");
           }

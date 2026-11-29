@@ -1769,3 +1769,19 @@ html.is-locked .c-lock {
 .c-seasons .c-upcoming-block:nth-child(2) { border-left-color: #1e2b4d; }
 .c-seasons .c-upcoming-block:nth-child(3) { border-left-color: #1e2b4d; }
 .c-seasons .c-upcoming-block:nth-child(4) { border-left-color: #1e2b4d; }
+
+/* ---------- Registration confirmation: clearly finished ---------- */
+.c-reg.is-done .c-reg-done {
+  margin: 1.5em 0 0;
+  padding: 1.6em 1.4em;
+  border: 1px solid var(--black);
+  border-radius: 6px;
+  outline: none;
+}
+.c-summer .c-reg-done p { margin: 0; text-align: center; }
+.c-summer .c-reg-done__title {
+  display: flex; align-items: center; justify-content: center; gap: .55em;
+  font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
+  margin-bottom: .6em !important;
+}
+.c-summer .c-reg-done__seasons { font-weight: 700; margin-bottom: .6em !important; }
