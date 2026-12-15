@@ -41,5 +41,12 @@ around it. If it blocks you, you were about to store an email.
 ## Other rules
 
 - Read `commonroom/GUIDE.md` before any Common Room work.
-- No shared passwords and no reused Zoom links in room pages; fresh Zoom links each season.
+- Common Room access (Ty's decision, December 2026): each room uses **one shared room
+  password** that Ty sends to registered students, so there is no email list to keep.
+  The room's content is encrypted in the page (`#room-data`) and only decrypted in the
+  browser with that password. The password and the readable content live outside this
+  repo (`ty-watson-yoga-site-private/`); never put either in the repo, a commit message
+  or a comment. New password and fresh Zoom links each season. No master passwords.
+- If student emails are ever needed (for any feature), use the fingerprint approach
+  above: never store the addresses themselves.
 - Do not commit or push without Ty's explicit go-ahead. Pushing to `main` deploys the site.

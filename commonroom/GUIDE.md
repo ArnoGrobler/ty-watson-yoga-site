@@ -15,6 +15,17 @@ edit + deploys**. Ty never has to touch code.
 > no shared master password in the code, fresh Zoom links each season. The rest
 > of this guide describes the 2026 setup and is kept for reference.
 
+> **How rooms work from Winter 2027 on (Ty's decision): shared room password +
+> encryption, no email list.** Each room has its own password, sent to registered
+> students by Ty. The room's readable content and its password live in the private
+> folder `ty-watson-yoga-site-private/commonroom/<slug>/` (content.html, room.json),
+> outside this public repo. `ty-watson-yoga-site-private/tools/build-room.mjs <slug>`
+> encrypts content.html into the `#room-data` slot of `commonroom/<slug>/index.html`
+> (PBKDF2-SHA256 → AES-GCM; the page decrypts in the browser). Edit content.html,
+> rebuild, then deploy. Never put the password, Zoom links or student emails in this
+> repo. The email-fingerprint gate (`gate.js`) is kept for any future feature that
+> needs student emails.
+
 ---
 
 ## What exists today

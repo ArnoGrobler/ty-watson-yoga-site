@@ -399,3 +399,148 @@ a.al-session__btn--join:hover { background: #1f7ae6; border-color: #1f7ae6; }
   .al-zoom__btn { text-align: center; }
   .al-session__date { min-width: 0; }
 }
+
+/* ============================================================
+   Site-consistent theme (December 2026)
+   Matches tywatsonyoga.com: white page, burgundy ink, Rokkitt,
+   pill buttons with hairline outlines, the site's green "open" dot.
+   Glass stays as a light frosted panel; no painting, no drop shadows.
+   ============================================================ */
+:root {
+  --body: "Rokkitt", serif;
+  --ink: #330411;
+  --ink-soft: rgba(51, 4, 17, .62);
+  --hair: rgba(51, 4, 17, .18);
+  --tint: rgba(51, 4, 17, .045);
+  --open: #57e33a;
+}
+.al-body { background: #fff; color: var(--ink); }
+
+/* glass panel: pale frost, hairline edge */
+.al-glass, .al-glass.expanded {
+  background: rgba(255, 255, 255, .72);
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
+  backdrop-filter: blur(18px) saturate(120%);
+  border: 1px solid var(--hair);
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+/* headings in the site's bold Rokkitt capitals */
+.al-login__title, .al-header__title, .al-content .al-header__title {
+  font-family: var(--body); font-weight: 700; text-transform: uppercase;
+  letter-spacing: .04em; color: var(--ink);
+}
+.al-login__by, .al-content .al-header__by {
+  font-family: var(--body); font-weight: 700; color: var(--ink-soft);
+}
+
+/* login */
+.al-login__input {
+  background: #fff; border: 1px solid var(--ink); color: var(--ink);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.al-login__input::placeholder { color: var(--ink-soft); }
+.al-login__btn { background: var(--ink); border-color: var(--ink); color: #fff; }
+.al-login__err { color: #a01c2c; }
+
+/* all content in burgundy ink */
+.al-content,
+.al-content .al-updates__label, .al-content .al-widget__title, .al-content .al-zoom__label,
+.al-content .al-updates__body, .al-content .al-zoom__date, .al-content .al-count__num,
+.al-content .al-session__date, .al-content .al-session__title,
+.al-content .al-file, .al-content .al-file__icon,
+.al-content .al-book__title, .al-content .al-note__lead, .al-content .al-note__prompt,
+.al-content .al-note__t, .al-content .al-note__t a, .al-content .al-banner,
+.al-content .al-code, .al-content .al-note__bullets,
+.al-content .al-cta__text, .al-content .al-cta__text a,
+.al-content .al-week__label, .al-content .al-week__lock,
+.al-content .al-dispatch, .al-content .al-dispatch__title, .al-content .al-dispatch__kicker, .al-content .al-dispatch__by {
+  color: var(--ink);
+}
+.al-content .al-book__author, .al-content .al-note__label, .al-content .al-note__meta,
+.al-content .al-note__code, .al-content .al-count__unit, .al-content .al-count__sep,
+.al-content .al-note-past > summary, .al-session__zones { color: var(--ink-soft); }
+.al-session__shift { color: var(--ink); }
+
+/* panels inside the glass: white cards with a hairline */
+.al-content .al-updates, .al-content .al-zoom, .al-content .al-widget, .al-banner {
+  background: #fff; border: 1px solid var(--hair); border-radius: 6px;
+  -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none;
+}
+.al-content .al-session { border-bottom-color: var(--hair); }
+
+/* the note: the site's pale tint with a burgundy rule */
+.al-note { background: var(--tint); border: 0; border-left: 2px solid var(--ink); border-radius: 4px; }
+.al-note__k, .al-banner__k { color: var(--ink-soft); }
+.al-note__item + .al-note__item { border-top-color: var(--hair); }
+.al-code { background: var(--tint); border-color: var(--hair); }
+
+/* next session: bold ink with the site's green dot */
+.al-content .al-session.is-next .al-session__date { color: var(--ink); }
+.al-content .al-session.is-next .al-session__date::before {
+  content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--open); margin-right: 8px; vertical-align: 1px;
+}
+.al-content .al-session.is-next .al-session__title::after { color: var(--ink); }
+
+/* buttons: the site's pills */
+.al-session__btn, .al-cal-btn, .al-cta__btn, .al-zoom__btn, .al-content .al-cal-btn {
+  font-family: var(--body); font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
+  border-radius: 999px;
+}
+.al-session__btn--join, .al-zoom__btn { background: var(--ink); border: 1px solid var(--ink); color: #fff; }
+a.al-session__btn--join:hover { background: #fff; color: var(--ink); border-color: var(--ink); }
+.al-session__btn--waiting { background: #fff; border: 1px solid var(--hair); color: var(--ink-soft); }
+.al-content .al-cal-btn, .al-book-private .al-cta__btn, .al-cta__btn {
+  background: #fff; border: 1px solid var(--ink); color: var(--ink);
+}
+.al-content .al-cal-btn:hover, .al-book-private .al-cta__btn:hover, .al-cta__btn:hover {
+  background: var(--ink); border-color: var(--ink); color: #fff;
+}
+
+/* dispatches and files: hairline slips */
+.al-dispatch, .al-content .al-file { border: 1px solid var(--hair); border-radius: 6px; background: #fff; }
+.al-dispatch:hover, .al-content .al-file:hover { background: var(--tint); border-color: var(--ink); box-shadow: none; }
+.al-week--locked .al-dispatch::after { background: rgba(255, 255, 255, .55); }
+.al-book__cover { border-radius: 2px; box-shadow: none; border: 1px solid var(--hair); }
+
+/* live badge and dashboard dots in the site's green */
+.al-live { color: var(--ink); }
+.al-live__dot { background: var(--open); }
+.al-tile__status--open .al-tile__dot { background: var(--open); }
+.al-tile__status--waitlist .al-tile__dot { background: #e0a53a; }
+
+/* ---------- Glass back, clearer groups ----------
+   A soft, blurred field in the site's colours (burgundy, rose, dark
+   indigo on warm cream) sits behind the page so the glass reads as glass.
+   The outer panel is a light frost; each section is a brighter frosted
+   card, so the groups separate clearly. No drop shadows. */
+.al-body {
+  background-color: #efe7e3;
+  background-image:
+    radial-gradient(55% 45% at 12% 8%,  rgba(51, 4, 17, .55), transparent 70%),
+    radial-gradient(50% 45% at 92% 22%, rgba(30, 43, 77, .45), transparent 70%),
+    radial-gradient(60% 50% at 78% 92%, rgba(156, 70, 92, .40), transparent 70%),
+    radial-gradient(55% 45% at 8% 88%,  rgba(30, 43, 77, .30), transparent 70%);
+  background-attachment: fixed;
+}
+.al-glass, .al-glass.expanded {
+  background: rgba(255, 255, 255, .26);
+  -webkit-backdrop-filter: blur(28px) saturate(140%);
+  backdrop-filter: blur(28px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, .55);
+  border-radius: 18px;
+}
+.al-content .al-updates, .al-content .al-zoom, .al-content .al-widget, .al-banner {
+  background: rgba(255, 255, 255, .74);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, .85);
+  border-radius: 14px;
+}
+.al-login__input { background: rgba(255, 255, 255, .85); }
+.al-dispatch, .al-content .al-file { background: rgba(255, 255, 255, .6); }
+/* section labels a touch stronger so each card's purpose is clear */
+.al-content .al-updates__label, .al-content .al-widget__title { font-size: 14px; letter-spacing: .12em; }
+.al-content .al-header__title, .al-login__title { color: var(--ink); }
