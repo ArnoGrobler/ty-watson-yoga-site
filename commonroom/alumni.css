@@ -544,3 +544,39 @@ a.al-session__btn--join:hover { background: #fff; color: var(--ink); border-colo
 /* section labels a touch stronger so each card's purpose is clear */
 .al-content .al-updates__label, .al-content .al-widget__title { font-size: 14px; letter-spacing: .12em; }
 .al-content .al-header__title, .al-login__title { color: var(--ink); }
+
+/* ---------- Common Room home: the year in one room ----------
+   One glass panel, like the rooms. A quiet heading, then the four season
+   rooms as rows: name on the left, one thing on the right. The open room
+   shows the site's pill with the green dot ("Enter room"); the others are
+   greyed out with their month and are not clickable. */
+.al-home.al-stage { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 7vh 20px; box-sizing: border-box; }
+.al-home__panel { width: 100%; max-width: 680px; padding: 52px 52px 40px; box-sizing: border-box; }
+.al-home__head { text-align: center; margin-bottom: 36px; }
+.al-home__kicker { margin: 0; font-family: var(--body); font-weight: 700; text-transform: uppercase; letter-spacing: .16em; font-size: 15px; color: var(--ink-soft); }
+.al-year { display: flex; flex-direction: column; border-top: 1px solid var(--hair); }
+.al-yr {
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  min-height: 46px; padding: 22px 6px; border-bottom: 1px solid var(--hair); text-decoration: none; color: var(--ink);
+}
+.al-yr__name { font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: 22px; line-height: 1.1; }
+.al-yr__when { font-size: 16px; color: var(--ink-soft); }
+.al-yr__go {
+  flex: none; display: inline-flex; align-items: center; gap: 9px;
+  padding: 11px 22px; border-radius: 999px; border: 1px solid var(--ink);
+  background: var(--ink); color: #fff; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .06em; font-size: 13px; transition: background .2s ease, color .2s ease;
+}
+.al-yr__go::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--open); }
+.al-yr.is-open:hover .al-yr__go, .al-yr.is-open:focus-visible .al-yr__go { background: transparent; color: var(--ink); }
+.al-yr.is-open .al-yr__when { display: none; }
+.al-yr.is-closed { opacity: .38; cursor: default; }
+.al-yr.is-closed .al-yr__go { display: none; }
+.al-home__note { text-align: center; color: var(--ink-soft); margin: 30px 0 0; font-size: 15px; line-height: 1.5; }
+@media (max-width: 640px) {
+  .al-home__panel { padding: 36px 24px 28px; }
+  .al-yr { padding: 20px 4px; }
+  .al-yr.is-open { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .al-yr__name { font-size: 15px; letter-spacing: .09em; white-space: nowrap; }
+  .al-yr__when { font-size: 14px; }
+}

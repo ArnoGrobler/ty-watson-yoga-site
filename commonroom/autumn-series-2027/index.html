@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Autumn Series 2027 — Ty Watson Yoga</title>
+  <link rel="icon" href="/assets/strap.png" type="image/png">
+  <link rel="stylesheet" href="/commonroom/alumni.css?v=112">
+</head>
+<body class="al-body">
+
+  <div class="al-stage" id="stage">
+    <div class="al-glass" id="glass">
+
+      <!-- LOGIN. The room's content is encrypted in #room-data below and only
+           decrypted in the browser with the room password. The readable source
+           and the password live outside this public repo. -->
+      <div class="al-login" id="login">
+        <h1 class="al-login__title">Autumn Series 2027</h1>
+        <p class="al-login__by">with Ty Watson</p>
+        <p class="al-login__msg">Enter the room password to continue.</p>
+        <div class="al-login__form">
+          <input type="password" id="email" class="al-login__input" placeholder="Password"
+                 autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
+                 data-1p-ignore="true" data-lpignore="true" aria-label="Password"
+                 onkeydown="if(event.key==='Enter'){alEnter();}">
+          <button type="button" class="al-login__btn" onclick="alEnter()">Enter</button>
+        </div>
+        <p class="al-login__err" id="gerr" style="display:none">That password isn't right. Contact Ty if you need it.</p>
+      </div>
+
+      <!-- CONTENT — revealed inside the expanded glass panel after login. -->
+      <div class="al-content" id="content" hidden>
+      </div>
+
+    </div>
+  </div>
+
+  <script id="room-data" type="application/json">{"v":1,"iter":310000,"salt":"oiiiY5Yd5rTpSHxMGk7trA==","iv":"by56gvo08hpmjjup","ct":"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"}</script>
+  <script>
+  var AL_KEY = "al-autumn2027-pw";
+
+  /* Decrypt the room with its password (PBKDF2 → AES-GCM, in the browser).
+     The password is lowercased, so capital letters do not matter. */
+  function alB64(s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); }
+  function alUnlock(pw) {
+    var d = JSON.parse(document.getElementById("room-data").textContent || "{}");
+    if (!d.ct || !(window.crypto && crypto.subtle)) return Promise.reject();
+    var enc = new TextEncoder();
+    return crypto.subtle.importKey("raw", enc.encode(pw.trim().toLowerCase()), "PBKDF2", false, ["deriveKey"])
+      .then(function (base) {
+        return crypto.subtle.deriveKey({ name: "PBKDF2", salt: alB64(d.salt), iterations: d.iter, hash: "SHA-256" },
+          base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+      })
+      .then(function (key) { return crypto.subtle.decrypt({ name: "AES-GCM", iv: alB64(d.iv) }, key, alB64(d.ct)); })
+      .then(function (buf) { return new TextDecoder().decode(buf); });
+  }
+  function alFill(html, pw) {
+    document.getElementById("content").innerHTML = html;
+    try { localStorage.setItem(AL_KEY, pw); } catch (x) {}
+    alInit();
+  }
+
+  /* Show the content immediately (returning visitor on this device). */
+  function alRevealInstant() {
+    document.getElementById("login").style.display = "none";
+    document.getElementById("stage").classList.add("expanded");
+    document.getElementById("glass").classList.add("expanded");
+    var content = document.getElementById("content");
+    content.hidden = false;
+    content.style.opacity = "1";
+  }
+
+  function alEnter() {
+    var pw = document.getElementById("email").value || "";
+    var err = document.getElementById("gerr");
+    err.style.display = "none";
+    alUnlock(pw).then(function (html) { alFill(html, pw); alOpen(); })
+      .catch(function () { err.style.display = "block"; });
+  }
+
+  /* Login → expand the glass panel and fade the widgets in. */
+  function alOpen() {
+    var stage = document.getElementById("stage"), glass = document.getElementById("glass"),
+        login = document.getElementById("login"), content = document.getElementById("content");
+    login.style.opacity = "0";
+    setTimeout(function () {
+      login.style.display = "none";
+      stage.classList.add("expanded");
+      glass.classList.add("expanded");
+      content.hidden = false;
+      content.style.opacity = "0";
+      requestAnimationFrame(function () { requestAnimationFrame(function () { content.style.opacity = "1"; }); });
+      window.scrollTo(0, 0);
+    }, 320);
+  }
+
+  /* Remembered on this device: open straight away. */
+  (function () {
+    var pw = null;
+    try { pw = localStorage.getItem(AL_KEY); } catch (x) {}
+    if (!pw) return;
+    alUnlock(pw).then(function (html) { alFill(html, pw); alRevealInstant(); })
+      .catch(function () { try { localStorage.removeItem(AL_KEY); } catch (x) {} });
+  })();
+
+  /* Everything below runs once the room has been decrypted. */
+  function alInit() {
+  /* The next session in the Schedule carries a "Join Zoom" button. It stays
+     greyed out until JOIN_EARLY_MIN minutes before the call, then links to
+     that session's data-zoom until the call ends, so latecomers can still
+     get in. Then it rolls on to the following session.
+     Add ?now=2027-10-05T17:50:00%2B02:00 to the URL to preview a moment. */
+  (function () {
+    var JOIN_EARLY_MIN = 30;
+    var sessions = [].slice.call(document.querySelectorAll(".al-session[data-when]"));
+    var m = location.search.match(/[?&]now=([^&]+)/);
+    var offset = m ? new Date(decodeURIComponent(m[1])).getTime() - Date.now() : 0;
+    function now() { return new Date(Date.now() + (offset || 0)); }
+    function startOf(li) { return new Date(li.getAttribute("data-when")); }
+    function endOf(li) {
+      var mins = parseInt(li.getAttribute("data-mins"), 10) || 60;
+      return new Date(startOf(li).getTime() + mins * 60000);
+    }
+    var shown = "";
+    function render() {
+      var t = now(), next = null;
+      sessions.forEach(function (li) {
+        li.classList.toggle("is-past", endOf(li) < t);
+        if (endOf(li) > t && (!next || startOf(li) < startOf(next))) next = li;
+      });
+      var open = next && t >= new Date(startOf(next).getTime() - JOIN_EARLY_MIN * 60000);
+      var state = next ? sessions.indexOf(next) + (open ? ":open" : ":waiting") : "done";
+      if (state === shown) return;
+      shown = state;
+      sessions.forEach(function (li) {
+        li.classList.remove("is-next");
+        var old = li.querySelector(".al-session__btn");
+        if (old) old.parentNode.removeChild(old);
+      });
+      if (!next) return;
+      next.classList.add("is-next");
+      var zoom = next.getAttribute("data-zoom"), btn;
+      if (open && zoom) {
+        btn = document.createElement("a");
+        btn.className = "al-session__btn al-session__btn--join";
+        btn.href = zoom; btn.target = "_blank"; btn.rel = "noopener";
+        btn.textContent = "Join Zoom";
+      } else {
+        btn = document.createElement("span");
+        btn.className = "al-session__btn al-session__btn--join al-session__btn--waiting";
+        btn.setAttribute("aria-disabled", "true");
+        btn.title = "Opens " + JOIN_EARLY_MIN + " minutes before the call";
+        btn.textContent = "Join Zoom";
+      }
+      next.insertBefore(btn, next.querySelector(".al-session__zones"));
+    }
+    render();
+    setInterval(render, 20000);
+  })();
+
+  /* Time-limited banners: remove once their data-until moment has passed. */
+  [].forEach.call(document.querySelectorAll(".al-banner[data-until]"), function (el) {
+    if (new Date() >= new Date(el.getAttribute("data-until"))) el.parentNode.removeChild(el);
+  });
+
+  /* Bookshelf scroll cue: fade the right edge only while there's more to scroll. */
+  (function () {
+    var el = document.querySelector(".al-books");
+    if (!el) return;
+    function update() {
+      var scrollable = el.scrollWidth > el.clientWidth + 2;
+      var atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 2;
+      el.classList.toggle("al-books--fade", scrollable && !atEnd);
+    }
+    el.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    if (window.ResizeObserver) { new ResizeObserver(update).observe(el); }
+    update();
+  })();
+  }
+
+  /* Build & download an .ics of the whole schedule, with the Zoom link on every event. */
+  function alDownloadICS() {
+    var CAL_TITLE = "Autumn Series 2027";
+    var zoomEl = document.querySelector(".al-zoom__btn");
+    var zoom = zoomEl ? zoomEl.getAttribute("href") : "";
+    var sessions = [].slice.call(document.querySelectorAll(".al-session[data-when]"));
+    function p(n) { return (n < 10 ? "0" : "") + n; }
+    function utc(d) {
+      return d.getUTCFullYear() + p(d.getUTCMonth() + 1) + p(d.getUTCDate()) + "T" +
+             p(d.getUTCHours()) + p(d.getUTCMinutes()) + p(d.getUTCSeconds()) + "Z";
+    }
+    function esc(s) { return String(s == null ? "" : s).replace(/[\\;,]/g, function (c) { return "\\" + c; }).replace(/\n/g, "\\n"); }
+    var stamp = utc(new Date());
+    var lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Ty Watson Yoga//" + CAL_TITLE + "//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH"];
+    sessions.forEach(function (li, i) {
+      var start = new Date(li.getAttribute("data-when"));
+      var mins = parseInt(li.getAttribute("data-mins"), 10) || 60;
+      var end = new Date(start.getTime() + mins * 60000);
+      var title = (li.querySelector(".al-session__title").textContent || "").trim();
+      var z = li.getAttribute("data-zoom") || zoom;
+      lines.push(
+        "BEGIN:VEVENT",
+        "UID:autumn-series-2027-" + i + "@tywatsonyoga.com",
+        "DTSTAMP:" + stamp,
+        "DTSTART:" + utc(start),
+        "DTEND:" + utc(end),
+        "SUMMARY:" + esc(CAL_TITLE + " — " + title),
+        "LOCATION:" + esc(z),
+        "URL:" + esc(z),
+        "DESCRIPTION:" + esc("Join the live call on Zoom: " + z),
+        "END:VEVENT"
+      );
+    });
+    lines.push("END:VCALENDAR");
+    var blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = "autumn-series-2027.ics";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+  }
+
+  </script>
+</body>
+</html>

@@ -6,20 +6,60 @@
   <meta name="robots" content="noindex, nofollow">
   <title>The Common Room — Ty Watson Yoga</title>
   <link rel="icon" href="/assets/strap.png" type="image/png">
-  <link rel="stylesheet" href="/commonroom/alumni.css?v=105">
+  <link rel="stylesheet" href="/commonroom/alumni.css?v=112">
 </head>
 <body class="al-body">
 
-  <!-- The 2026 rooms were closed on 29 November 2026. New season rooms are
-       added here as tiles inside .al-grid (see GUIDE.md). No student emails,
-       passwords or meeting links go in this file. -->
-  <main class="al-app" id="grid">
-    <header class="al-index-header">
-      <h1 class="al-index-title">The Common Room</h1>
-      <p class="al-index-sub">No rooms are open right now. Rooms for the 2027 seasons will open here.</p>
-    </header>
-    <div class="al-grid"></div>
-  </main>
+  <!-- The Common Room home: all four 2027 season rooms, always shown.
+       Each room is locked with its own password (see GUIDE.md). No student
+       emails, passwords or meeting links go in this file. -->
+  <div class="al-stage al-home">
+    <main class="al-glass al-home__panel">
+      <header class="al-home__head">
+        <h1 class="al-home__kicker">The Common Room · 2027</h1>
+      </header>
+      <nav class="al-year" aria-label="Seasons">
+          <a class="al-yr al-yr--winter" href="/commonroom/winter-series-2027/" data-start="2027-01-05" data-end="2027-01-27">
+            <span class="al-yr__name">Winter Common Room</span>
+            <span class="al-yr__when">January</span>
+            <span class="al-yr__go">Enter room</span>
+          </a>
+          <a class="al-yr al-yr--spring" href="/commonroom/spring-series-2027/" data-start="2027-04-06" data-end="2027-04-28">
+            <span class="al-yr__name">Spring Common Room</span>
+            <span class="al-yr__when">April</span>
+            <span class="al-yr__go">Enter room</span>
+          </a>
+          <a class="al-yr al-yr--summer" href="/commonroom/summer-series-2027/" data-start="2027-07-06" data-end="2027-07-28">
+            <span class="al-yr__name">Summer Common Room</span>
+            <span class="al-yr__when">July</span>
+            <span class="al-yr__go">Enter room</span>
+          </a>
+          <a class="al-yr al-yr--autumn" href="/commonroom/autumn-series-2027/" data-start="2027-10-05" data-end="2027-10-27">
+            <span class="al-yr__name">Autumn Common Room</span>
+            <span class="al-yr__when">October</span>
+            <span class="al-yr__go">Enter room</span>
+          </a>
+      </nav>
+      <p class="al-home__note">Tuesdays online, 6–8pm Paris time</p>
+    </main>
+  </div>
+
+  <script>
+    /* One room is open at a time: the first season that hasn't ended yet.
+       The others are greyed out and not clickable. */
+    (function () {
+      var today = new Date().toISOString().slice(0, 10), open = null;
+      document.querySelectorAll(".al-yr").forEach(function (r) {
+        if (!open && today <= r.dataset.end) {
+          open = r; r.classList.add("is-open");
+        } else {
+          r.classList.add("is-closed");
+          r.removeAttribute("href");
+          r.setAttribute("aria-disabled", "true");
+        }
+      });
+    })();
+  </script>
 
 </body>
 </html>
