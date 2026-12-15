@@ -482,6 +482,12 @@
     initImagePreview();
     initModals();
 
+    // ?terms opens the Terms & Conditions (used by the Common Room links)
+    if (/[?&]terms\b/.test(location.search)) {
+      var legal = document.getElementById("legal-modal");
+      if (legal) { legal.hidden = false; document.body.style.overflow = "hidden"; }
+    }
+
     // On touch, dismiss an open help/preview when tapping elsewhere
     // (including on the tip itself, which is click-through) or on scroll.
     if (IS_TOUCH) {
