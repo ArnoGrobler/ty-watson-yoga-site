@@ -580,3 +580,13 @@ a.al-session__btn--join:hover { background: #fff; color: var(--ink); border-colo
   .al-yr__name { font-size: 15px; letter-spacing: .09em; white-space: nowrap; }
   .al-yr__when { font-size: 14px; }
 }
+
+/* ---------- Back to the Common Room home ----------
+   A quiet text link in the top-left corner of each room's glass panel. */
+.al-back {
+  position: absolute; top: 18px; left: 22px; z-index: 2;
+  font-family: var(--body); font-weight: 700; text-transform: uppercase;
+  letter-spacing: .12em; font-size: 13px; color: var(--ink-soft); text-decoration: none;
+}
+.al-back:hover, .al-back:focus-visible { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) { .al-back { position: static; display: inline-block; margin: -10px 0 16px; } }
