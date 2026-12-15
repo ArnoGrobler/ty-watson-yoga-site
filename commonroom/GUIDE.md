@@ -3,13 +3,15 @@
 Written so **Ty describes what he wants in plain language and Claude makes the
 edit + deploys**. Ty never has to touch code.
 
-> Not real security. Everything runs in the browser, so the student email lists
-> are visible in the page source. It's a gentle gate to keep pages private, not a lock.
+> Not real security: a gentle gate to keep pages private, not a lock. Student
+> emails are **never** stored in this repo, only fingerprints made with
+> `tools/hash-email.mjs` and checked by `commonroom/gate.js`. See `CLAUDE.md`.
 
 > **Status, 29 November 2026:** the four 2026 rooms were closed and removed, and
 > the dashboard no longer has a password or member lists. To build a 2027 room,
-> start from `commonroom/autumn-series-2026/index.html` in the git history (it
-> stores emails as salted hashes). Rules for new rooms: no plain student emails,
+> start from `commonroom/autumn-series-2026/index.html` in the git history, and
+> replace its inline `AL_SALT` / `alHash` check with `commonroom/gate.js`
+> (Step 7, item 5). Rules for new rooms: no plain student emails,
 > no shared master password in the code, fresh Zoom links each season. The rest
 > of this guide describes the 2026 setup and is kept for reference.
 
@@ -126,16 +128,21 @@ Once you have the details:
 4. **Background:** default uses `.al-body--photo` (→ `assets/back.jpg`). For a
    new image, set it inline on the body instead:
    `<body class="al-body" style="background:url('/assets/<file>') center/cover fixed no-repeat;">`.
-5. **Allowlist:** put the student emails (lowercase) in the `A = [ ... ]` array
-   inside `alEnter()` in that page's inline script. Master password `wip` always
-   works too.
+5. **Allowlist (fingerprints only, never emails):** load the shared gate with
+   `<script src="/commonroom/gate.js"></script>`, keep a `var ALLOW = [ ... ]` list
+   of fingerprints in the page's inline script, and in `alEnter()` call
+   `crGate.check(email, "<slug>", ALLOW)`. Make fingerprints with
+   `printf '%s\n' <emails> | node tools/hash-email.mjs <slug>` and paste only the
+   output. The slug passed to the script must match the one in `crGate.check`.
+   No master password.
 6. **Add the dashboard tile** in `commonroom/index.html`, next to the existing tiles
    inside `.al-grid`. Copy an existing tile block and update. The tile is a
    **landscape rectangle** (3:2) showing the **workshop's own background image**,
    with the **title bottom-left** and, on hover, the image blurs and two buttons
    appear bottom-right: a round **copy-icon** button and a **Members** pill.
    Update these fields on the copied block:
-   - `data-members='["email1","email2"]'` — **must match** the page's `A=[...]` list
+   - `data-members="<n>"` — the **number** of students with access (never emails
+     or names); the Members button shows this count
    - `data-title="<Title>"`
    - `.al-tile__bg` inline `background-image:url('/assets/<image>')` — use the
      **same image as that workshop's background** (default `back.jpg`)
@@ -156,10 +163,10 @@ Once you have the details:
 
 ## Common one-off requests
 
-- **"Give jane@example.com access to the Summer Series."** Add the lowercase
-  email to that page's `A=[...]` array **and** the matching tile's `data-members`
-  on the dashboard. (Keep the two in sync — the tile's Members count reads
-  `data-members`.)
+- **"Give jane@example.com access to the Summer Series."** Run
+  `printf '%s\n' 'jane@example.com' | node tools/hash-email.mjs <slug>`, add the
+  fingerprint to that page's `ALLOW` list, and bump the tile's `data-members`
+  count. Never write the address itself anywhere in the repo or commit message.
 - **"Update the notice / add a file / add a podcast / add a book / change a date."**
   Edit that widget in the workshop page's `index.html`.
 - **"Change the /commonroom password."** It's inline in `commonroom/index.html`
