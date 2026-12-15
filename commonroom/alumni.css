@@ -590,3 +590,15 @@ a.al-session__btn--join:hover { background: #fff; color: var(--ink); border-colo
 }
 .al-back:hover, .al-back:focus-visible { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 640px) { .al-back { position: static; display: inline-block; margin: -10px 0 16px; } }
+
+/* ---------- Signature under the Common Room home panel ---------- */
+.al-home.al-stage { flex-direction: column; }
+.al-sign {
+  margin-top: 28px; font-family: var(--body); font-weight: 700; text-transform: uppercase;
+  letter-spacing: .22em; font-size: 13px; color: var(--ink-soft); text-decoration: none;
+}
+.al-sign:hover, .al-sign:focus-visible { color: var(--ink); }
+/* rooms: the glass panel and the signature stack in a column */
+.al-stage { flex-direction: column; align-items: center; }
+.al-stage.expanded { justify-content: flex-start; align-items: center; }
+.al-stage .al-sign { margin-bottom: 8px; }
