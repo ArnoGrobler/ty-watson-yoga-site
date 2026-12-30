@@ -868,3 +868,19 @@ a.al-session__btn--join:hover { background: #fff; color: var(--ink); border-colo
 
 /* dark room: every other card heading centred too (Dispatches, Bookshelf) */
 .al-body--dark .al-content .al-widget > .al-widget__title { width: 100%; text-align: center; }
+
+/* dark room: Bookshelf has more room around the books */
+.al-body--dark .al-content .al-widget:has(> .al-books) { padding: 34px 36px 38px; }
+.al-body--dark .al-content .al-widget:has(> .al-books) > .al-widget__title { margin-bottom: 30px; }
+.al-body--dark .al-content .al-books { gap: 34px; }
+@media (max-width: 640px) {
+  .al-body--dark .al-content .al-widget:has(> .al-books) { padding: 28px 24px 30px; }
+  .al-body--dark .al-content .al-widget:has(> .al-books) > .al-widget__title { margin-bottom: 24px; }
+  .al-body--dark .al-content .al-books { gap: 22px; }
+}
+
+/* dark room: books and the Dispatches intro centred under their headings.
+   Auto margins centre the row but still let it scroll from the first book. */
+.al-body--dark .al-content .al-books > :first-child { margin-left: auto; }
+.al-body--dark .al-content .al-books > :last-child { margin-right: auto; }
+.al-body--dark .al-content .al-dispatches > .al-cta__text { width: 100%; max-width: none; text-align: center; }
