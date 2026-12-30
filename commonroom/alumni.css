@@ -810,8 +810,17 @@ a.al-session__btn--join:hover { background: #fff; color: var(--ink); border-colo
 }
 @media (max-width: 640px) { .al-body--dark .al-content .al-schedule--cols .al-session__title { font-size: 13px; } }
 
-/* dark room: Private session is see-through midnight blue with a hairline pale blue border */
-.al-body--dark .al-content .al-book-private { background: rgba(8, 11, 33, .45); border: .5px solid rgba(163, 189, 214, .34); }
+/* dark room: Private session is see-through midnight blue with a glass edge: a
+   hairline that catches the light at the top left, fades along the sides and
+   glints faintly at the bottom right. Drawn as a masked gradient ring. */
+.al-body--dark .al-content .al-book-private { position: relative; background: rgba(8, 11, 33, .45); border-color: transparent; }
+.al-body--dark .al-content .al-book-private::before {
+  content: ""; position: absolute; inset: -1px; padding: .75px; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(145deg, rgba(226, 236, 255, .62), rgba(163, 189, 214, .2) 28%, rgba(163, 189, 214, .09) 58%, rgba(205, 220, 248, .38));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
 
 /* ---------- Snow (commonroom/snow.js): behind the content, never clickable ---------- */
 .al-snow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
