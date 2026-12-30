@@ -808,7 +808,7 @@ a.al-session__btn--join:hover { background: #fff; color: var(--ink); border-colo
 @media (max-width: 640px) { .al-body--dark .al-content .al-schedule--cols .al-session__title { font-size: 13px; } }
 
 /* dark room: Private session is the same glass as the other cards, in midnight indigo */
-.al-body--dark .al-content .al-book-private { background: rgba(12, 17, 48, .72); }
+.al-body--dark .al-content .al-book-private { background: rgba(8, 11, 33, .78); }
 
 /* ---------- Snow (commonroom/snow.js): behind the content, never clickable ---------- */
 .al-snow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
