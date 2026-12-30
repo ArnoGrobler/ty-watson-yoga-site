@@ -810,8 +810,8 @@ a.al-session__btn--join:hover { background: #fff; color: var(--ink); border-colo
 }
 @media (max-width: 640px) { .al-body--dark .al-content .al-schedule--cols .al-session__title { font-size: 13px; } }
 
-/* dark room: Private session is see-through midnight blue with a clearer, pale blue border */
-.al-body--dark .al-content .al-book-private { background: rgba(8, 11, 33, .45); border-color: rgba(163, 189, 214, .38); }
+/* dark room: Private session is see-through midnight blue with a hairline pale blue border */
+.al-body--dark .al-content .al-book-private { background: rgba(8, 11, 33, .45); border: .5px solid rgba(163, 189, 214, .34); }
 
 /* ---------- Snow (commonroom/snow.js): behind the content, never clickable ---------- */
 .al-snow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
