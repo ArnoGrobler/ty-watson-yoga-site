@@ -339,12 +339,13 @@
       board.left = left; board.top = top;
       cv.style.left = left + "px"; cv.style.top = top + "px";
     }
-    if (board.y < -60 || board.y - ABOVE > H + 200) return;
     var wide = Math.round(board.w * DPR), high = Math.round((ABOVE + BELOW) * DPR);
     if (cv.width !== wide || cv.height !== high) {
       cv.width = wide; cv.height = high;
       cv.style.width = board.w + "px"; cv.style.height = ABOVE + BELOW + "px";
     }
+    /* Sized first, even when off screen: a stale wide canvas would widen the page. */
+    if (board.y < -60 || board.y - ABOVE > H + 200) return;
     var c2 = cv.getContext("2d"), base = board.base, h = board.h;
     c2.setTransform(DPR, 0, 0, DPR, 0, ABOVE * DPR);     // y = 0 is the card's top edge
     c2.clearRect(0, -ABOVE, board.w, ABOVE + BELOW);

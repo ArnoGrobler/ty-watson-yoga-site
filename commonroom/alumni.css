@@ -851,3 +851,6 @@ a.al-session__btn--join:hover { background: #fff; color: var(--ink); border-colo
    Delete this block to bring it back. */
 .al-body--dark .al-content .al-updates__label { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .al-body--dark .al-updates > .al-note { margin-top: 0; }
+
+/* dark room: Private session description as a justified block */
+.al-body--dark .al-content .al-book-private .al-cta__text { text-align: justify; -webkit-hyphens: auto; hyphens: auto; }
