@@ -875,7 +875,7 @@ a.al-session__btn--join:hover { background: #fff; color: var(--ink); border-colo
 }
 
 /* dark room: airier lines in the Private session description */
-.al-body--dark .al-content .al-book-private .al-cta__text { line-height: 1.85; }
+.al-body--dark .al-content .al-book-private .al-cta__text { line-height: 2.2; }
 
 /* dark room: Dispatches text sized like the other cards. Week = schedule date,
    small label = note labels, title = a calmer version of the welcome line,
