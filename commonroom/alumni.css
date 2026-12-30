@@ -865,3 +865,6 @@ a.al-session__btn--join:hover { background: #fff; color: var(--ink); border-colo
 @media (max-width: 1200px) {
   .al-body--dark .al-content .al-widget__head:has(.al-cal-btn:hover, .al-cal-btn:focus-visible) .al-widget__title { opacity: 0; }
 }
+
+/* dark room: every other card heading centred too (Dispatches, Bookshelf) */
+.al-body--dark .al-content .al-widget > .al-widget__title { width: 100%; text-align: center; }
