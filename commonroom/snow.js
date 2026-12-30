@@ -3,8 +3,8 @@
  * Everything is drawn BEHIND the page content, so text is never covered: the
  * falling flakes on a canvas pinned to the screen, and each card's drift on a
  * small canvas of its own that is part of the page, so it scrolls with the card.
- * Flakes that meet the top edge of a card settle there into a drift, deepest on
- * the Notice Board (.al-updates). The drift is a row of thin columns: snow slides from a column to a
+ * Flakes that meet the top edge of the Notice Board (.al-updates) settle there
+ * into a drift. The other cards can gather snow too: see findBoards(). The drift is a row of thin columns: snow slides from a column to a
  * lower neighbour when the slope is too steep, and whatever slides past the
  * end of the card drops off the side as loose flakes. Now and then an
  * overloaded end gives way. The cursor ploughs through the drift: a slow pass
@@ -64,11 +64,14 @@
     near.length = nNear; far.length = nFar;
   }
 
-  /* Every card that is on the page, with its drift: h = snow depth per column,
+  /* Every card that gathers snow, with its drift: h = snow depth per column,
      base = the card's rounded corners, spill = snow pushed past the left / right
      end and not yet dropped. The Notice Board (first card) holds the deepest. */
   function findBoards() {
-    var els = document.querySelectorAll(".al-content:not([hidden]) .al-updates, .al-content:not([hidden]) .al-widget");
+    /* Only the Notice Board gathers snow. To let every card gather it, swap the
+       line below for the commented one; everything else already supports it. */
+    var els = document.querySelectorAll(".al-content:not([hidden]) .al-updates");
+    // var els = document.querySelectorAll(".al-content:not([hidden]) .al-updates, .al-content:not([hidden]) .al-widget");
     var list = []; turn++;
     for (var e = 0; e < els.length; e++) {
       var el = els[e], b = el.getBoundingClientRect(), n = Math.floor(b.width / COL);
