@@ -955,3 +955,7 @@ a.al-session__btn--join:hover { background: #fff; color: var(--ink); border-colo
 .al-body--dark .al-content .al-dispatch__by { font-size: 13px; }
 .al-body--dark .al-content .al-book__author { font-size: 12.5px; }
 .al-body--dark .al-content .al-book-private .al-cta__text { font-size: 14.5px; }   /* the size at which its justified lines fill most evenly */
+
+/* dark room: the small blue headings a step bigger */
+.al-body--dark .al-content .al-note__k, .al-body--dark .al-content .al-dispatch__kicker { font-size: 13.5px; letter-spacing: .1em; }
+.al-body--dark .al-updates > .al-note > .al-note__list > .al-note__item:not(:first-child) { gap: 10px; }
