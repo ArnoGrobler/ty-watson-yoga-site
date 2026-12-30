@@ -17,19 +17,25 @@
 
   var season = document.body.getAttribute("data-season");
   var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var FAR = 0.35;                       // how much distant pieces move with the page
   var ABOVE = 70, BELOW = 16, SIDE = 16; // room around the card's top edge on the resting canvas
 
   var KINDS = {
     spring: {
-      near: [7, 11], far: [4, 6.5], fall: [17, 30], breeze: 15, gust: 13, rock: 10, thick: 0.1,
+      near: [7.5, 11.5], fall: [17, 30], breeze: 15, gust: 13, rock: 10, thick: 0.1,
       many: function () { return 10 + W * 0.028; }, rest: function (w) { return Math.min(18, 4 + w * 0.018); },
+      /* further back: k = how much it scrolls with the page, blur in 64ths of a petal */
+      depths: [
+        { k: 0.62, size: [5.5, 8], pace: 0.72, blur: 9, alpha: [0.7, 0.85], share: 0.8 },
+        { k: 0.4, size: [4.5, 6.5], pace: 0.5, blur: 19, alpha: [0.6, 0.75], share: 0.9 },
+        { k: 0.25, size: [4, 5.5], pace: 0.34, blur: 30, alpha: [0.55, 0.7], share: 0.9 }
+      ],
       lands: 0.22, tallest: 5, lift: [9, 18],
       colours: ["#f2b8c6", "#eda3b6", "#f7cfd8", "#e58fa6", "#fbe3e7"]
     },
     autumn: {
-      near: [8, 13], far: [4.5, 7], fall: [26, 42], breeze: 6, gust: 9, rock: 34, thick: 0.34,
+      near: [8, 13], fall: [26, 42], breeze: 6, gust: 9, rock: 34, thick: 0.34,
       many: function () { return 5 + W * 0.011; }, rest: function (w) { return Math.min(64, 6 + w * 0.07); },
+      depths: [{ k: 0.35, size: [4.5, 7], pace: 0.5, blur: 4, alpha: [0.4, 0.6], share: 0.8 }],
       lands: 0.6, tallest: 26, lift: [12, 22],
       colours: ["#b5482a", "#d07a2c", "#8e2430", "#e0a040", "#a35a24", "#6f1a2c"]
     }
@@ -85,7 +91,7 @@
   /* ====================================================================
      Petals and leaves
      ==================================================================== */
-  var air = [], dueNear = 0, dueFar = 0, nextLift = 12, sprites = [];
+  var air = [], due = [], nextLift = 12, sprites = [];
 
   /* A petal: a soft teardrop with a small notch at its tip, from a formula. */
   function petalSprite(colour) {
@@ -114,31 +120,41 @@
     g.fillStyle = s; g.fillRect(0, 0, 64, 64);
     return c;
   }
-  /* distant pieces are a little out of focus */
-  function soften(c) {
-    var o = document.createElement("canvas"); o.width = o.height = 64;
-    var g = o.getContext("2d");
-    if ("filter" in g) g.filter = "blur(3px)";
-    g.drawImage(c, 4, 4, 56, 56);
+  /* Out of focus: the piece averaged over a disc, as a lens would do it. Drawn
+     by hand because Safari has no blur on canvas. The result is twice as wide,
+     to leave room for the blur. radius is in sprite pixels (the piece is 64). */
+  function soften(c, radius) {
+    var o = document.createElement("canvas"); o.width = o.height = 128;
+    var g = o.getContext("2d"), taps = 30;
+    g.globalCompositeOperation = "lighter"; g.globalAlpha = 1 / taps;
+    for (var i = 0; i < taps; i++) {
+      var a = i * 2.39996, d = radius * Math.sqrt((i + 0.5) / taps);
+      g.drawImage(c, 32 + Math.cos(a) * d, 32 + Math.sin(a) * d);
+    }
     return o;
   }
+  /* one sprite per distance: [0] sharp, then kind.depths in order */
+  function atDepths(c) { return [c].concat(kind.depths.map(function (d) { return soften(c, d.blur); })); }
 
-  function piece(isNear) {
+  /* depth 0 is the nearest: sharp, moves with the page, and can land */
+  function piece(depth) {
+    var far = depth ? kind.depths[depth - 1] : null, size = far ? far.size : kind.near;
     return {
-      x: rnd(-60, W + 20), y: -rnd(12, 40), k: isNear ? 1 : FAR,
-      s: isNear ? rnd(kind.near[0], kind.near[1]) : rnd(kind.far[0], kind.far[1]),
-      v: rnd(kind.fall[0], kind.fall[1]) * (isNear ? 1 : 0.5), a: isNear ? rnd(0.8, 1) : rnd(0.4, 0.6),
+      x: rnd(-60, W + 20), y: -rnd(12, 40), z: depth, k: far ? far.k : 1, pace: far ? far.pace : 1,
+      s: rnd(size[0], size[1]), v: rnd(kind.fall[0], kind.fall[1]) * (far ? far.pace : 1),
+      a: far ? rnd(far.alpha[0], far.alpha[1]) : rnd(0.8, 1),
       vx: 0, vy: 0, c: Math.floor(rnd(0, kind.colours.length)), p: rnd(0, 6.28), f: rnd(0.8, 1.5),
-      rot: rnd(0, 6.28), spin: rnd(-0.7, 0.7), flip: 1, free: 0, lands: isNear && Math.random() < kind.lands
+      rot: rnd(0, 6.28), spin: rnd(-0.7, 0.7), flip: 1, free: 0, lands: !depth && Math.random() < kind.lands
     };
   }
 
   function supply(dt) {
     var mid = (kind.fall[0] + kind.fall[1]) / 2;
-    dueNear += dt * kind.many() * mid / H;
-    dueFar += dt * kind.many() * 0.8 * mid * 0.5 / H;
-    while (dueNear >= 1) { dueNear--; air.push(piece(true)); }
-    while (dueFar >= 1) { dueFar--; air.push(piece(false)); }
+    for (var z = 0; z <= kind.depths.length; z++) {
+      var far = z ? kind.depths[z - 1] : null;
+      due[z] = (due[z] || 0) + dt * kind.many() * (far ? far.share * far.pace : 1) * mid / H;
+      while (due[z] >= 1) { due[z]--; air.push(piece(z)); }
+    }
   }
 
   /* Work out how high each resting piece sits on the ones beneath it. */
@@ -168,7 +184,7 @@
   }
 
   function lift(i, vx, vy) {
-    var r = resting.splice(i, 1)[0], p = piece(true);
+    var r = resting.splice(i, 1)[0], p = piece(0);
     p.x = board.x + r.u; p.y = board.y + corner(r.u) - r.h - 2; p.s = r.s; p.c = r.c; p.a = r.a;
     p.rot = r.rot; p.flip = r.flip; p.vx = vx; p.vy = vy; p.free = 0.7; p.lands = Math.random() < 0.35;
     air.push(p);
@@ -209,7 +225,7 @@
       p = air[i];
       stir(p, dt);
       var ease = Math.max(0, 1 - 1.4 * dt); p.vx *= ease; p.vy *= ease; p.free -= dt;
-      var swing = time * p.f + p.p, before = p.y, far = p.k < 1 ? 0.5 : 1;
+      var swing = time * p.f + p.p, before = p.y, far = p.pace;
       p.x += (wind * far + Math.cos(swing) * kind.rock * far + p.vx) * dt;
       if (season === "autumn") {
         /* a leaf slows at the end of each swing and tilts into it */
@@ -232,7 +248,7 @@
           }
         }
       }
-      if (p.y > (p.k < 1 ? H + Math.max(0, pageH - H) * FAR : pageH) + 20) air.splice(i, 1);
+      if (p.y > H + Math.max(0, pageH - H) * p.k + 20) air.splice(i, 1);
     }
     if (!board) return;
 
@@ -262,11 +278,11 @@
   }
 
   function drawFall() {
-    for (var pass = 0; pass < 2; pass++) {
+    for (var z = kind.depths.length; z >= 0; z--) {       // furthest first
       for (var i = 0; i < air.length; i++) {
         var p = air[i], y = screenY(p);
-        if ((p.k < 1) !== (pass === 0) || y < -20 || y > H + 20) continue;
-        put(ctx, sprites[p.c][pass ? 0 : 1], p.x, y, p.s, p.rot, p.flip, p.a);
+        if (p.z !== z || y < -24 || y > H + 24) continue;
+        put(ctx, sprites[p.c][z], p.x, y, z ? p.s * 2 : p.s, p.rot, z > 1 ? Math.max(p.flip, 0.6) : p.flip, p.a);
       }
     }
     if (board) resting.forEach(function (r) {
@@ -277,7 +293,7 @@
   function fallStill() {
     if (!board || resting.length) return;
     for (var n = Math.round(kind.rest(board.w) * 0.8); n > 0; n--) {
-      var p = piece(true); p.x = board.x + rnd(16, board.w - 16); p.y = board.y;
+      var p = piece(0); p.x = board.x + rnd(16, board.w - 16); p.y = board.y;
       settle(p, stack());
     }
     stack();
@@ -446,12 +462,12 @@
   function start() {
     if (season === "summer") { makeGlow(); run(); return; }
     if (season === "spring") {
-      sprites = kind.colours.map(function (c) { var s = petalSprite(c); return [s, soften(s)]; });
+      sprites = kind.colours.map(function (c) { return atDepths(petalSprite(c)); });
       run(); return;
     }
     var img = new Image();              // the leaf: Font Awesome Free, CC BY 4.0
     img.onload = function () {
-      sprites = kind.colours.map(function (c) { var s = leafSprite(img, c); return [s, soften(s)]; });
+      sprites = kind.colours.map(function (c) { return atDepths(leafSprite(img, c)); });
       run();
     };
     img.src = "/assets/icons/leaf.svg";

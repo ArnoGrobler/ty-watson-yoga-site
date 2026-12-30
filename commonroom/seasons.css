@@ -16,7 +16,8 @@
 @keyframes al-breathe-season { 0%, 100% { background-color: transparent; } 50% { background-color: var(--pulse); } }
 .al-season .al-content .al-book-private .al-cta__btn { animation-name: al-breathe-season; }
 
-/* ---------- Spring: just before sunrise, deep moss green and muted rose ---------- */
+/* ---------- Spring: just before sunrise, the colours of looking up through a tree:
+   patches of light blue between greens, with a little rose ---------- */
 .al-body--dark.al-spring {
   --night: #111a15;
   --accent: #e3a9b6; --accent-soft: rgba(229, 176, 188, .9);
@@ -26,9 +27,18 @@
   --pulse: rgba(227, 169, 182, .2);
   background-color: #111a15;
   background-image:
-    radial-gradient(62% 52% at 6% 0%, rgba(58, 96, 66, .42), transparent 70%),
-    radial-gradient(55% 48% at 96% 14%, rgba(122, 58, 78, .34), transparent 70%),
-    radial-gradient(85% 40% at 80% 110%, rgba(232, 168, 130, .2), rgba(200, 130, 112, .07) 50%, transparent 100%);
+    /* light blue, coming through */
+    radial-gradient(30% 34% at 33% 4%, rgba(150, 204, 234, .36), transparent 100%),
+    radial-gradient(24% 30% at 79% 12%, rgba(150, 204, 234, .3), transparent 100%),
+    radial-gradient(26% 32% at 3% 50%, rgba(140, 196, 226, .3), transparent 100%),
+    radial-gradient(22% 28% at 99% 62%, rgba(140, 196, 226, .22), transparent 100%),
+    /* the greens around it */
+    radial-gradient(38% 42% at 4% 6%, rgba(66, 112, 72, .5), transparent 100%),
+    radial-gradient(34% 40% at 57% 0%, rgba(52, 94, 62, .5), transparent 100%),
+    radial-gradient(36% 44% at 100% 32%, rgba(60, 102, 66, .42), transparent 100%),
+    radial-gradient(44% 40% at 6% 92%, rgba(50, 90, 58, .42), transparent 100%),
+    /* a little rose low on the right */
+    radial-gradient(60% 40% at 82% 108%, rgba(190, 104, 122, .24), transparent 100%);
 }
 .al-body--dark.al-spring .al-week--locked .al-dispatch::after { background: rgba(20, 32, 25, .5); }
 
