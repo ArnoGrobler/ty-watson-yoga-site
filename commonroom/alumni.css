@@ -770,3 +770,7 @@ a.al-session__btn--join:hover { background: #fff; color: var(--ink); border-colo
   .al-body--dark .al-widget__head { gap: 8px; }
   .al-body--dark .al-content .al-cal-btn { padding: 7px 10px; font-size: 11px; letter-spacing: .04em; white-space: nowrap; }
 }
+
+/* dark room: more air above and below the room title */
+.al-body--dark .al-content .al-header { margin-top: 36px; margin-bottom: 72px; }
+@media (max-width: 640px) { .al-body--dark .al-content .al-header { margin-top: 20px; margin-bottom: 48px; } }
