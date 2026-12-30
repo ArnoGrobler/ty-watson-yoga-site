@@ -736,3 +736,12 @@ a.al-session__btn--join:hover { background: #fff; color: var(--ink); border-colo
   background: none; border-color: transparent;
   -webkit-backdrop-filter: none; backdrop-filter: none;
 }
+
+/* dark room, wide screens: Schedule and Private session share one row */
+@media (min-width: 900px) {
+  .al-body--dark .al-widgets { grid-template-columns: minmax(0, 1fr) 272px; }
+  .al-body--dark .al-widget:has(> .al-schedule--cols) { grid-column: 1; }
+  .al-body--dark .al-book-private { grid-column: 2; }
+  .al-body--dark .al-book-private .al-cta__btn { margin-top: auto; padding-left: 8px; padding-right: 8px; box-sizing: border-box; }
+  .al-body--dark .al-schedule--cols .al-session { grid-template-columns: 104px 132px 1fr auto; column-gap: 14px; }
+}
