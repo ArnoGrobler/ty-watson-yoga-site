@@ -22,14 +22,14 @@
   var KINDS = {
     spring: {
       near: [5.5, 8.5], fall: [17, 30], breeze: 15, gust: 13, rock: 10, thick: 0.1,
-      many: function () { return 10 + W * 0.028; }, rest: function (w) { return Math.min(18, 4 + w * 0.018); },
+      many: function () { return 6 + W * 0.012; }, rest: function (w) { return Math.min(46, 6 + w * 0.045); },
       /* further back: k = how much it scrolls with the page, blur in 64ths of a petal */
       depths: [
         { k: 0.62, size: [4.2, 6], pace: 0.72, blur: 9, alpha: [0.7, 0.85], share: 0.8 },
         { k: 0.4, size: [3.5, 5], pace: 0.5, blur: 19, alpha: [0.6, 0.75], share: 0.9 },
         { k: 0.25, size: [3, 4.3], pace: 0.34, blur: 30, alpha: [0.55, 0.7], share: 0.9 }
       ],
-      lands: 0.22, tallest: 5, lift: [9, 18],
+      lands: 0.85, tallest: 7, lift: [14, 26],
       colours: ["#f2b8c6", "#eda3b6", "#f7cfd8", "#e58fa6", "#fbe3e7"]
     },
     autumn: {
@@ -153,7 +153,15 @@
     for (var z = 0; z <= kind.depths.length; z++) {
       var far = z ? kind.depths[z - 1] : null;
       due[z] = (due[z] || 0) + dt * kind.many() * (far ? far.share * far.pace : 1) * mid / H;
-      while (due[z] >= 1) { due[z]--; air.push(piece(z)); }
+      while (due[z] >= 1) {
+        due[z]--;
+        var p = piece(z);
+        /* while the Notice Board is still bare, most near petals start upwind of it */
+        if (!z && season === "spring" && board && resting.length < kind.rest(board.w) * 0.7 && Math.random() < 0.75) {
+          p.x = board.x + rnd(0, board.w) - kind.breeze * (board.y - p.y) / p.v; p.lands = true;
+        }
+        air.push(p);
+      }
     }
   }
 
