@@ -13,6 +13,7 @@
  *
  * The snow waits until the room has finished loading: the page sets the class
  * "al-loaded" on <body> and fires "al:loaded" (see alCascade in the room page).
+ * It then falls in from the top edge.
  *
  * Visitors who ask their device for reduced motion get a still drift instead.
  * To remove the snow, delete this file's <script> tag from the room page.
@@ -276,6 +277,7 @@
       f.x += (wind * 0.5 + Math.sin(time * 0.5 + f.p) * 5 + f.vx) * dt;
       f.y += (f.v + f.vy) * dt;
       if (caught(boards, f, was)) { far[i] = flake(false); continue; }
+      if (f.wait) { if (f.y > 0) f.wait = false; continue; }
       f.y -= moved * 0.35;
       if (f.y > H + 10) far[i] = flake(false);
       else if (moved > 0 && f.y < -H) f.y += H * 2;
@@ -287,9 +289,14 @@
       f.x += (wind + Math.sin(time * 0.7 + f.p) * 9 + f.vx) * dt;
       f.y += (f.v + f.vy) * dt;
       if (caught(boards, f, before)) { near[i] = flake(true); continue; }
+      if (f.wait) { if (f.y > 0) f.wait = false; continue; }
       f.y -= moved;
       if (f.y > H + 10) near[i] = flake(true);
-      else if (moved > 0 && f.y < -80) { f.y = rnd(0, H); f.x = rnd(-40, W + 40); }
+      else if (moved > 0 && f.y < -80) {
+        /* scrolled off the top: reuse it on screen, or from the top edge while the first snow is still coming down */
+        if (time < H / 24) near[i] = flake(true);
+        else { f.y = rnd(0, H); f.x = rnd(-40, W + 40); }
+      }
     }
 
     for (b = 0; b < boards.length; b++) { push(boards[b], dt); slump(boards[b], dt); relax(boards[b]); }
@@ -396,6 +403,10 @@
 
   function start() {
     resize();
+    /* The first snow comes in from the top only: every flake starts above the
+       screen, spread out so they arrive one by one. "wait" keeps scrolling from
+       moving a flake that has not come in yet. */
+    near.concat(far).forEach(function (f) { f.y = -rnd(4, H); f.wait = true; });
     lastScroll = window.scrollY; last = performance.now();
     window.addEventListener("resize", function () { resize(); if (still) stillFrame(); });
     if (still) {
