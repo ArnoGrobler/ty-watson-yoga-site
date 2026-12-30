@@ -29,7 +29,7 @@
         { k: 0.4, size: [3.5, 5], pace: 0.5, blur: 19, alpha: [0.6, 0.75], share: 0.9 },
         { k: 0.25, size: [3, 4.3], pace: 0.34, blur: 30, alpha: [0.55, 0.7], share: 0.9 }
       ],
-      lands: 0.85, tallest: 7, lift: [14, 26],
+      lands: 1, tallest: 30, lift: [14, 26],
       colours: ["#f2b8c6", "#eda3b6", "#f7cfd8", "#e58fa6", "#fbe3e7"]
     },
     autumn: {
@@ -156,9 +156,11 @@
       while (due[z] >= 1) {
         due[z]--;
         var p = piece(z);
-        /* while the Notice Board is still bare, most near petals start upwind of it */
-        if (!z && season === "spring" && board && resting.length < kind.rest(board.w) * 0.7 && Math.random() < 0.75) {
-          p.x = board.x + rnd(0, board.w) - kind.breeze * (board.y - p.y) / p.v; p.lands = true;
+        if (!z && season === "spring" && board) {
+          var held = resting.length / kind.rest(board.w), drift = kind.breeze * (board.y - p.y) / p.v;
+          /* bare: most near petals start upwind of the Notice Board. Full: they fall beside it. */
+          if (held < 0.7 && Math.random() < 0.75) p.x = board.x + rnd(0, board.w) - drift;
+          else if (held >= 1) p.x = (Math.random() < 0.5 ? rnd(-40, board.x - 10) : rnd(board.x + board.w + 10, W + 40)) - drift;
         }
         air.push(p);
       }
@@ -191,10 +193,12 @@
       lie: turn + rnd(-0.38, 0.38), flip: p.flip, flat: rnd(0.5, 0.75) });
   }
 
-  function lift(i, vx, vy) {
+  /* Something lifts a resting piece. It comes down on the card again, unless it
+     is leaving past the end; it never slips behind the glass. */
+  function lift(i, vx, vy, leaving) {
     var r = resting.splice(i, 1)[0], p = piece(0);
     p.x = board.x + r.u; p.y = board.y + corner(r.u) - r.h - 2; p.s = r.s; p.c = r.c; p.a = r.a;
-    p.rot = r.rot; p.flip = r.flip; p.vx = vx; p.vy = vy; p.free = 0.7; p.lands = Math.random() < 0.35;
+    p.rot = r.rot; p.flip = r.flip; p.vx = vx; p.vy = vy; p.free = 0.7; p.lands = !leaving;
     air.push(p);
   }
 
@@ -220,7 +224,7 @@
       var t = clamp(((x - mouse.px) * dx + (y - mouse.py) * dy) / d2, 0, 1);
       var ox = x - (mouse.px + dx * t), oy = y - (mouse.py + dy * t);
       if (ox * ox + oy * oy > reach * reach) continue;
-      if (mouse.speed < 260) { r.goal = clamp(r.goal + dx * 0.6, 8, board.w - 8); continue; }
+      if (mouse.speed < 420) { r.goal = clamp(r.goal + dx * 0.6, 8, board.w - 8); continue; }
       lift(i, dx / len * rnd(40, 90 + force * 260), -rnd(30, 60 + force * 130));
     }
   }
@@ -261,14 +265,17 @@
     if (!board) return;
 
     sweep();
-    /* the breeze takes one away now and then, and whenever there are too many */
+    /* Now and then the breeze moves one along the card. Only when there are far
+       too many does one leave, and then over whichever end it is close to. */
     nextLift -= dt;
-    var full = resting.length > kind.rest(board.w);
-    if (resting.length && (full || nextLift <= 0)) {
-      if (nextLift <= 0) nextLift = rnd(kind.lift[0], kind.lift[1]);
-      /* from the top of the pile (the newest third), so nothing is pulled out from under */
-      i = season === "spring" ? 0 : Math.floor(rnd(resting.length * 0.66, resting.length - 0.01));
-      lift(i, rnd(14, 46) * (wind >= 0 ? 1 : -1), -rnd(16, 38));
+    if (resting.length && nextLift <= 0) {
+      nextLift = rnd(kind.lift[0], kind.lift[1]);
+      if (resting.length > kind.rest(board.w) * 1.2) {
+        nextLift = 1.5;
+        var out = 0, nearest = Infinity;
+        resting.forEach(function (r, n) { var d = Math.min(r.u, board.w - r.u); if (d < nearest) { nearest = d; out = n; } });
+        lift(out, (resting[out].u < board.w / 2 ? -1 : 1) * (70 + nearest * 2.2), -rnd(20, 40), true);
+      } else lift(resting.length - 1, rnd(14, 46), -rnd(16, 38));      // the newest, so it lies on top
     }
     stack();
     var q = Math.min(1, 5 * dt);
