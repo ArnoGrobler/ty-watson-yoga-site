@@ -794,3 +794,15 @@ a.al-session__btn--join:hover { background: #fff; color: var(--ink); border-colo
   .al-body--dark .al-updates > .al-note > .al-note__list { grid-template-columns: minmax(0, 1fr); }
   .al-body--dark .al-updates > .al-note > .al-note__list > .al-note__item:first-child .al-note__t { font-size: 23px; }
 }
+
+/* dark room schedule: week name under the date in the quiet subtitle style,
+   times in the centre column, Join Zoom on the right */
+.al-body--dark .al-content .al-schedule--cols .al-session__title { font-size: 15px; color: var(--ink-soft); }
+@media (min-width: 781px) {
+  .al-body--dark .al-schedule--cols .al-session {
+    grid-template-columns: 1fr 130px 1fr;
+    grid-template-areas: "date time btn" "title zones btn";
+  }
+  .al-body--dark .al-schedule--cols .al-session__btn { justify-self: end; }
+}
+@media (max-width: 640px) { .al-body--dark .al-content .al-schedule--cols .al-session__title { font-size: 13px; } }
