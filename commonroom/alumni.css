@@ -774,3 +774,21 @@ a.al-session__btn--join:hover { background: #fff; color: var(--ink); border-colo
 /* dark room: more air above and below the room title */
 .al-body--dark .al-content .al-header { margin-top: 36px; margin-bottom: 72px; }
 @media (max-width: 640px) { .al-body--dark .al-content .al-header { margin-top: 20px; margin-bottom: 48px; } }
+
+/* ---------- Dark room notice board: Ty's note first and large, then the
+   practical notes in two quiet columns under one hairline ---------- */
+.al-body--dark .al-content .al-updates { padding: 30px 32px 34px; }
+.al-body--dark .al-updates > .al-note { margin-top: 22px; padding: 0; border: 0; }
+.al-body--dark .al-updates > .al-note > .al-note__list { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 44px; }
+.al-body--dark .al-updates > .al-note > .al-note__list > .al-note__item { padding: 0; border: 0; gap: 8px; }
+.al-body--dark .al-updates > .al-note > .al-note__list > .al-note__item:first-child { grid-column: 1 / -1; gap: 10px; }
+.al-body--dark .al-updates > .al-note > .al-note__list > .al-note__item:first-child:not(:last-child) { padding-bottom: 30px; border-bottom: 1px solid var(--hair); }
+.al-body--dark .al-updates > .al-note > .al-note__list > .al-note__item:first-child .al-note__t { font-size: 28px; line-height: 1.35; max-width: 32em; }
+.al-body--dark .al-updates > .al-note > .al-note__list > .al-note__item:not(:first-child) .al-note__t { font-size: 16px; line-height: 1.6; color: rgba(241, 235, 230, .8); }
+/* a lone practical note takes the full width */
+.al-body--dark .al-updates > .al-note > .al-note__list > .al-note__item:nth-child(even):last-child { grid-column: 1 / -1; }
+@media (max-width: 640px) {
+  .al-body--dark .al-content .al-updates { padding: 26px 24px 28px; }
+  .al-body--dark .al-updates > .al-note > .al-note__list { grid-template-columns: minmax(0, 1fr); }
+  .al-body--dark .al-updates > .al-note > .al-note__list > .al-note__item:first-child .al-note__t { font-size: 23px; }
+}
