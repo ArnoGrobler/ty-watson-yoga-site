@@ -934,3 +934,24 @@ a.al-session__btn--join:hover { background: #fff; color: var(--ink); border-colo
 .al-body--dark .al-content .al-book-private .al-cta__btn { animation: al-breathe 4.5s ease-in-out infinite; }
 .al-body--dark .al-content .al-book-private .al-cta__btn:hover, .al-body--dark .al-content .al-book-private .al-cta__btn:focus-visible { animation: none; }
 @media (prefers-reduced-motion: reduce) { .al-body--dark .al-content .al-book-private .al-cta__btn { animation: none; } }
+
+/* dark room: reading text in a quiet Helvetica (Roboto on Android). Headings,
+   dates, small labels, titles and buttons stay in Rokkitt. Sizes are a little
+   smaller than Rokkitt's because Helvetica looks larger. */
+.al-body--dark { --read: "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif; }
+.al-body--dark .al-content .al-header__by, .al-body--dark .al-login__by, .al-body--dark .al-login__msg, .al-body--dark .al-login__err,
+.al-body--dark .al-content .al-cta__text,
+.al-body--dark .al-updates > .al-note > .al-note__list > .al-note__item:not(:first-child) .al-note__t,
+.al-body--dark .al-content .al-schedule--cols .al-session__time, .al-body--dark .al-content .al-schedule--cols .al-session__zones,
+.al-body--dark .al-content .al-schedule--cols .al-session__title,
+.al-body--dark .al-content .al-dispatch__by, .al-body--dark .al-content .al-book__author, .al-body--dark .al-links {
+  font-family: var(--read); font-weight: 400; letter-spacing: .005em;
+}
+.al-body--dark .al-content .al-header__by, .al-body--dark .al-login__by { font-size: 15px; }
+.al-body--dark .al-content .al-cta__text { font-size: 15px; color: rgba(241, 235, 230, .8); }
+.al-body--dark .al-updates > .al-note > .al-note__list > .al-note__item:not(:first-child) .al-note__t { font-size: 15px; line-height: 1.65; }
+.al-body--dark .al-content .al-schedule--cols .al-session__time { font-size: 15px; }
+.al-body--dark .al-content .al-schedule--cols .al-session__zones, .al-body--dark .al-content .al-schedule--cols .al-session__title { font-size: 13px; }
+.al-body--dark .al-content .al-dispatch__by { font-size: 13px; }
+.al-body--dark .al-content .al-book__author { font-size: 12.5px; }
+.al-body--dark .al-content .al-book-private .al-cta__text { font-size: 14.5px; }   /* the size at which its justified lines fill most evenly */
