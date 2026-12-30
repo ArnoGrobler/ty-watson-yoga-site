@@ -854,3 +854,4 @@ a.al-session__btn--join:hover { background: #fff; color: var(--ink); border-colo
 
 /* dark room: Private session description as a justified block */
 .al-body--dark .al-content .al-book-private .al-cta__text { text-align: justify; -webkit-hyphens: auto; hyphens: auto; }
+.al-body--dark .al-content .al-book-private .al-widget__title { width: 100%; text-align: center; }
