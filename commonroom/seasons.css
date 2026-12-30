@@ -58,11 +58,11 @@
   background-color: #0a162b;
   background-image:
     /* the sun just gone, low on the right, then its wider glow */
-    radial-gradient(46% 20% at 72% 106%, rgba(255, 190, 120, .42), transparent 100%),
-    radial-gradient(95% 40% at 70% 110%, rgba(240, 146, 72, .4), rgba(214, 128, 70, .14) 52%, transparent 100%),
-    /* the sky: deep evening blue, softer blue, blue-grey, amber at the horizon
+    radial-gradient(50% 13% at 72% 105%, rgba(255, 190, 120, .3), transparent 100%),
+    radial-gradient(100% 24% at 70% 108%, rgba(240, 146, 72, .3), rgba(214, 128, 70, .09) 55%, transparent 100%),
+    /* the sky: deep evening blue, softer blue, only a little amber at the horizon
        (no pink: blue into pink turns purple in between) */
-    linear-gradient(180deg, #060e20 0%, #0b1a33 32%, #15304c 56%, #2f4656 74%, #5f5a54 89%, #86644c 100%);
+    linear-gradient(180deg, #02040b 0%, #040a18 22%, #081528 44%, #102844 68%, #1c3c58 86%, #34495a 96%, #4a5055 100%);
 }
 
 /* ---------- Autumn: late afternoon, low golden sun ---------- */
