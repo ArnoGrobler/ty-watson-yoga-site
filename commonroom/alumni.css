@@ -770,21 +770,3 @@ a.al-session__btn--join:hover { background: #fff; color: var(--ink); border-colo
   .al-body--dark .al-widget__head { gap: 8px; }
   .al-body--dark .al-content .al-cal-btn { padding: 7px 10px; font-size: 11px; letter-spacing: .04em; white-space: nowrap; }
 }
-
-/* dark room: times sit under the date, Paris then Eastern on one line */
-.al-body--dark .al-schedule--cols .al-session {
-  grid-template-columns: auto auto 1fr auto; column-gap: 14px; row-gap: 5px;
-  grid-template-areas: "date date title btn" "time zones title btn";
-}
-.al-body--dark .al-schedule--cols .al-session__time { font-size: 16px; }
-@media (min-width: 781px) {
-  .al-body--dark .al-schedule--cols .al-session { grid-template-columns: 92px 150px 1fr auto; }
-}
-@media (max-width: 780px) {
-  .al-body--dark .al-schedule--cols .al-session {
-    grid-template-columns: 1fr auto;
-    grid-template-areas: "date title" "time zones" "btn btn";
-  }
-  .al-body--dark .al-schedule--cols .al-session__time { text-align: left; }
-  .al-body--dark .al-schedule--cols .al-session__title { text-align: right; }
-}
