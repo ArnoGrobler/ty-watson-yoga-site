@@ -41,6 +41,9 @@ around it. If it blocks you, you were about to store an email.
 ## Other rules
 
 - Read `commonroom/GUIDE.md` before any Common Room work.
+- **Making a Spring, Summer or Autumn room?** The look is already designed and approved:
+  use `commonroom/seasons.css` and `commonroom/seasons.js` on top of the Winter room's
+  layout. Do not design a new one. Follow "Season rooms" in `commonroom/GUIDE.md`.
 - Common Room access (Ty's decision, December 2026): each room uses **one shared room
   password** that Ty sends to registered students, so there is no email list to keep.
   The room's content is encrypted in the page (`#room-data`) and only decrypted in the

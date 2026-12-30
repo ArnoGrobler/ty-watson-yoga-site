@@ -18,7 +18,7 @@ fetch("/commonroom/winter-series-2027/", { cache: "no-store" }).then(function (r
     .replace('.innerHTML = html;', '.innerHTML = html.replace(/Winter Series/g, "Autumn Series");')
     .replace("</head>", '<link rel="stylesheet" href="/commonroom/seasons.css?v=16"></head>')
     .replace('class="al-body al-body--dark"', 'class="al-body al-body--dark al-season al-autumn" data-season="autumn"')
-    .replace(/\/commonroom\/snow\.js\?v=\d+/, "/commonroom/seasons.js?v=11");
+    .replace(/\/commonroom\/snow\.js\?v=\d+/, "/commonroom/seasons.js?v=12");
   document.open(); document.write(page); document.close();
 });
 </script>

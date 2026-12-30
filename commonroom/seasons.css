@@ -1,4 +1,5 @@
-/* Season looks for the Common Rooms (mock-ups). Loaded after alumni.css, on top
+/* THE APPROVED SEASON LOOKS for Spring, Summer and Autumn rooms. How to use them:
+   "Season rooms" in GUIDE.md. Loaded after alumni.css, on top
    of the Winter layout: each season swaps the colours and the background glows.
    What moves is in seasons.js. */
 
@@ -56,7 +57,7 @@
     linear-gradient(180deg, #02040b 0%, #040a18 22%, #081528 44%, #102844 68%, #1c3c58 86%, #34495a 96%, #4a5055 100%);
 }
 
-/* ---------- Autumn: late afternoon, low golden sun ---------- */
+/* ---------- Autumn: after dark, deep evening blue above, near-black brown and a last amber below ---------- */
 .al-body--dark.al-autumn {
   --night: #1c100f;
   --accent: #e0a565; --accent-soft: rgba(228, 172, 110, .92);

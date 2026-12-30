@@ -28,6 +28,62 @@ edit + deploys**. Ty never has to touch code.
 
 ---
 
+## Season rooms: Spring, Summer and Autumn (approved look, December 2026)
+
+**When Ty asks for a Spring, Summer or Autumn room, use this. Do not design a new
+look and do not start from the 2026 rooms.** Every season shares the Winter room's
+layout; only the colours and what moves are different.
+
+| Season | Body classes and attribute | What it looks like | See it |
+|---|---|---|---|
+| Winter | `al-body al-body--dark` (uses `snow.js`, not `seasons.css`) | midnight blue, snow | `/commonroom/winter-series-2027/` |
+| Spring | `al-body al-body--dark al-season al-spring` + `data-season="spring"` | blue falling to dark green, petals | `/commonroom/mock-spring/` |
+| Summer | `al-body al-body--dark al-season al-summer` + `data-season="summer"` | evening blue sunset, fireflies | `/commonroom/mock-summer/` |
+| Autumn | `al-body al-body--dark al-season al-autumn` + `data-season="autumn"` | dark blue into brown, falling leaves | `/commonroom/mock-autumn/` |
+
+The files:
+
+- `alumni.css`: the shared layout. `seasons.css`: each season's colours, loaded after it.
+- `seasons.js`: what moves. It reads `data-season` and starts once the room has loaded.
+- `mock-*/`: previews only. They borrow the live Winter page, so they show Winter's
+  dates, links and text and open with Winter's password. **Never send a mock to
+  students, and never copy a mock page to make a room.**
+
+### Building one
+
+`spring-`, `summer-` and `autumn-series-2027/` already exist as plain, older-style
+pages, linked from the dashboard. Replace the page and keep its address.
+
+1. Copy `commonroom/winter-series-2027/index.html` over
+   `commonroom/<season>-series-2027/index.html`.
+2. In the copy, change every "winter" (search for it, ignoring case): the page title,
+   the login title, `CAL_TITLE`, the calendar `UID` and file name, and the saved-password
+   key `al-winter2027-pw`, **which appears twice** and must be different for each room.
+3. In `<head>`, after the `alumni.css` line, add
+   `<link rel="stylesheet" href="/commonroom/seasons.css?v=N">`.
+4. Set the body classes and `data-season` from the table.
+5. Replace the `snow.js` script tag with
+   `<script src="/commonroom/seasons.js?v=N" defer></script>`.
+   For both files use the `?v=` number the mock pages use now.
+6. **The copy still holds Winter's encrypted content.** Write the new season's
+   `content.html` in the private folder, using the same markup as Winter's, with its own
+   dates, new Zoom links and a new password, then run `build-room.mjs <slug>` to replace
+   `#room-data`. Never publish the page before this is done. If the private folder is not
+   on this computer, stop and tell Ty.
+7. Check it at desktop and phone width: the new password opens it, Winter's does not, the
+   dates are right, and the petals, leaves or fireflies appear.
+8. Get Ty's go-ahead before publishing.
+
+### Changing a look
+
+Colours are in that season's block in `seasons.css`; amounts, sizes and speeds are in
+`KINDS` (petals and leaves) or the fireflies section of `seasons.js`. After any change,
+raise the `?v=` number on every page that loads the file, mocks included. What was
+settled on: dark and subtle, no bright backgrounds, no purple in the sunset, no
+pictures of leaves in the background, and petals that stay on the Notice Board.
+
+---
+
 ## What exists today
 
 - **`/commonroom` — the dashboard.** Password `wip`. Shows a grid of tiles, one per

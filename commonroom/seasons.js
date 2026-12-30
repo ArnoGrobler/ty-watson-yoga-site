@@ -458,7 +458,14 @@
   function run() {
     resize();
     window.addEventListener("resize", function () { resize(); if (still) stillFrame(); });
-    if (still) { window.addEventListener("scroll", function () { measure(); draw(); }, { passive: true }); stillFrame(); return; }
+    if (still) {
+      /* nothing redraws by itself here, so follow the card until it has slid into place */
+      var again = function () { measure(); draw(); };
+      window.addEventListener("scroll", again, { passive: true });
+      document.addEventListener("animationend", again); document.addEventListener("transitionend", again);
+      stillFrame(); setTimeout(stillFrame, 500); setTimeout(stillFrame, 2000);
+      return;
+    }
     window.addEventListener("pointermove", function (e) {
       if (!mouse.on) { mouse.px = e.clientX; mouse.py = e.clientY; mouse.on = true; }
       mouse.x = e.clientX; mouse.y = e.clientY;
