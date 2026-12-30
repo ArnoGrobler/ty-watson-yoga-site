@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Spring Series 2027 (mock)</title>
+</head>
+<body style="background:#f0efe6">
+<!-- MOCK, for looking at only. It borrows the live Winter room (layout, content
+     and password) and dresses it for Spring, so it always matches Winter. The
+     dates and text are Winter's. Colours: seasons.css. Movement: seasons.js. -->
+<script>
+fetch("/commonroom/winter-series-2027/", { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (page) {
+  page = page
+    .replace(/Winter Series 2027/g, "Spring Series 2027")
+    .replace("</title>", " (mock)</title>")
+    .replace('.innerHTML = html;', '.innerHTML = html.replace(/Winter Series/g, "Spring Series");')
+    .replace("</head>", '<link rel="stylesheet" href="/commonroom/seasons.css?v=3"></head>')
+    .replace('class="al-body al-body--dark"', 'class="al-body al-body--dark al-season al-spring" data-season="spring"')
+    .replace(/\/commonroom\/snow\.js\?v=\d+/, "/commonroom/seasons.js?v=3");
+  document.open(); document.write(page); document.close();
+});
+</script>
+</body>
+</html>
