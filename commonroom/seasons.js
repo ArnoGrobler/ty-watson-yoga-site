@@ -21,13 +21,13 @@
 
   var KINDS = {
     spring: {
-      near: [7.5, 11.5], fall: [17, 30], breeze: 15, gust: 13, rock: 10, thick: 0.1,
+      near: [5.5, 8.5], fall: [17, 30], breeze: 15, gust: 13, rock: 10, thick: 0.1,
       many: function () { return 10 + W * 0.028; }, rest: function (w) { return Math.min(18, 4 + w * 0.018); },
       /* further back: k = how much it scrolls with the page, blur in 64ths of a petal */
       depths: [
-        { k: 0.62, size: [5.5, 8], pace: 0.72, blur: 9, alpha: [0.7, 0.85], share: 0.8 },
-        { k: 0.4, size: [4.5, 6.5], pace: 0.5, blur: 19, alpha: [0.6, 0.75], share: 0.9 },
-        { k: 0.25, size: [4, 5.5], pace: 0.34, blur: 30, alpha: [0.55, 0.7], share: 0.9 }
+        { k: 0.62, size: [4.2, 6], pace: 0.72, blur: 9, alpha: [0.7, 0.85], share: 0.8 },
+        { k: 0.4, size: [3.5, 5], pace: 0.5, blur: 19, alpha: [0.6, 0.75], share: 0.9 },
+        { k: 0.25, size: [3, 4.3], pace: 0.34, blur: 30, alpha: [0.55, 0.7], share: 0.9 }
       ],
       lands: 0.22, tallest: 5, lift: [9, 18],
       colours: ["#f2b8c6", "#eda3b6", "#f7cfd8", "#e58fa6", "#fbe3e7"]
