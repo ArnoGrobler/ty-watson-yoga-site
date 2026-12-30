@@ -64,11 +64,13 @@
   --card-tint: rgba(58, 12, 22, .5);
   --edge-a: rgba(230, 178, 124, .2); --edge-b: rgba(230, 178, 124, .1); --edge-c: rgba(230, 178, 124, .05);
   --pulse: rgba(224, 165, 101, .22);
-  background-color: #1c100f;
+  background-color: #0d0a0c;
   background-image:
-    radial-gradient(80% 65% at 6% 0%, rgba(98, 30, 40, .26), transparent 100%),
-    radial-gradient(75% 62% at 98% 12%, rgba(120, 64, 36, .2), transparent 100%),
-    radial-gradient(100% 60% at 82% 112%, rgba(206, 132, 62, .2), rgba(180, 100, 48, .07) 52%, transparent 100%);
+    /* a trace of burgundy and rust, and the last amber low on the right */
+    radial-gradient(70% 55% at 0% 62%, rgba(92, 28, 38, .16), transparent 100%),
+    radial-gradient(100% 52% at 82% 112%, rgba(196, 116, 52, .18), rgba(160, 84, 42, .06) 52%, transparent 100%),
+    /* summer's dark evening blue, falling to a near-black brown */
+    linear-gradient(180deg, #03050c 0%, #060c1a 22%, #0a1424 44%, #0e121c 66%, #120e11 84%, #150e0d 100%);
 }
 
 /* locked dispatches take the season's own shade */
