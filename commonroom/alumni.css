@@ -750,3 +750,23 @@ a.al-session__btn--join:hover { background: #fff; color: var(--ink); border-colo
 .al-body--dark .al-content .al-updates__label, .al-body--dark .al-content .al-widget__title { font-size: 18px; letter-spacing: .1em; }
 /* level with the Schedule header, whose row is as tall as its button */
 @media (min-width: 900px) { .al-body--dark .al-book-private .al-widget__title { line-height: 29px; } }
+
+/* dark room: roomier Schedule card; the green dot sits right after its date,
+   inside the content, instead of hanging in the margin */
+.al-body--dark .al-widget:has(> .al-schedule--cols) { padding: 30px 32px; }
+.al-body--dark .al-content .al-schedule--cols .al-session.is-next .al-session__date::before { content: none; }
+.al-body--dark .al-content .al-schedule--cols .al-session.is-next .al-session__date::after {
+  content: ""; display: inline-block; width: 8px; height: 8px; margin-left: 9px;
+  border-radius: 50%; background: var(--open); vertical-align: .08em;
+}
+@media (min-width: 900px) {
+  .al-body--dark .al-schedule--cols .al-session { grid-template-columns: 114px 130px 1fr auto; }
+  .al-body--dark .al-book-private { padding-top: 30px; padding-bottom: 30px; }
+}
+@media (max-width: 640px) { .al-body--dark .al-widget:has(> .al-schedule--cols) { padding: 26px 24px; } }
+/* phones: keep the Schedule header and its button inside the card */
+@media (max-width: 640px) {
+  .al-body--dark .al-content .al-updates__label, .al-body--dark .al-content .al-widget__title { font-size: 17px; letter-spacing: .08em; }
+  .al-body--dark .al-widget__head { gap: 8px; }
+  .al-body--dark .al-content .al-cal-btn { padding: 7px 10px; font-size: 11px; letter-spacing: .04em; white-space: nowrap; }
+}
