@@ -1,6 +1,8 @@
 /* Snow for the Winter room.
  *
- * Draws on one canvas BEHIND the page content, so text is never covered.
+ * Everything is drawn BEHIND the page content, so text is never covered: the
+ * falling flakes on a canvas pinned to the screen, and each card's drift on a
+ * small canvas of its own that is part of the page, so it scrolls with the card.
  * Flakes that meet the top edge of a card settle there into a drift, deepest on
  * the Notice Board (.al-updates). The drift is a row of thin columns: snow slides from a column to a
  * lower neighbour when the slope is too steep, and whatever slides past the
@@ -25,12 +27,17 @@
   canvas.setAttribute("aria-hidden", "true");
   document.body.insertBefore(canvas, document.body.firstChild);
   var ctx = canvas.getContext("2d");
+  var layer = document.createElement("div");
+  layer.className = "al-drifts";
+  layer.setAttribute("aria-hidden", "true");
+  document.body.insertBefore(layer, canvas.nextSibling);
+  var ABOVE = 56, BELOW = 24;   // room on a drift's canvas above / below the card's edge
 
-  var W = 0, H = 0, small = false;
+  var W = 0, H = 0, DPR = 1, small = false;
   var far = [], near = [], loose = [];
   var drifts = new Map(); // one drift per card
   var mouse = { x: 0, y: 0, px: 0, py: 0, on: false };
-  var time = 0, lastScroll = window.scrollY, last = 0;
+  var turn = 0, time = 0, lastScroll = window.scrollY, last = 0;
 
   function rnd(a, b) { return a + Math.random() * (b - a); }
 
@@ -46,7 +53,7 @@
   }
 
   function resize() {
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var dpr = DPR = Math.min(window.devicePixelRatio || 1, 2);
     W = window.innerWidth; H = window.innerHeight;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -62,13 +69,15 @@
      end and not yet dropped. The Notice Board (first card) holds the deepest. */
   function findBoards() {
     var els = document.querySelectorAll(".al-content:not([hidden]) .al-updates, .al-content:not([hidden]) .al-widget");
-    var list = [];
+    var list = []; turn++;
     for (var e = 0; e < els.length; e++) {
       var el = els[e], b = el.getBoundingClientRect(), n = Math.floor(b.width / COL);
       if (n < 20) continue;
       var d = drifts.get(el);
       if (!d) {
-        d = { h: new Float32Array(0), base: null, spill: [0, 0], slide: null, nextSlide: rnd(8, 16) };
+        d = { h: new Float32Array(0), base: null, spill: [0, 0], slide: null, nextSlide: rnd(8, 16),
+          canvas: document.createElement("canvas"), left: null, top: null, seen: 0 };
+        layer.appendChild(d.canvas);
         drifts.set(el, d);
       }
       if (n !== d.h.length) {
@@ -82,10 +91,11 @@
       }
       var main = el.classList.contains("al-updates");
       d.cap = main ? (small ? 9 : 13) : (small ? 6 : 8);
-      d.gain = main ? 1 : 2.5;     // the lower cards catch fewer flakes, so each counts for more
       d.x = b.left; d.y = b.top; d.w = n * COL; d.bottom = b.bottom;
+      d.seen = turn;
       list.push(d);
     }
+    drifts.forEach(function (d) { d.canvas.style.display = d.seen === turn ? "" : "none"; });
     return list;
   }
 
@@ -151,7 +161,7 @@
 
   function land(board, f) {
     var i = column(board, f.x), amount = f.r * f.r * PACK;
-    if (board.h[i] < board.cap * rnd(0.8, 1.1)) settle(board, i, amount * board.gain);
+    if (board.h[i] < board.cap * rnd(0.8, 1.1)) settle(board, i, amount);
     else board.spill[i < board.h.length / 2 ? 0 : 1] += amount * 0.4;   // full: it leaves at the end
   }
 
@@ -319,20 +329,34 @@
   }
 
   function drawDrift(board) {
-    var n = board.h.length, i;
-    if (!n || board.y < -40 || board.y - board.cap * 2 > H) return;
-    ctx.beginPath();
-    ctx.moveTo(board.x, board.y + board.base[0]);
-    for (i = 0; i < n; i++) {
-      var a = board.h[Math.max(0, i - 1)], c = board.h[Math.min(n - 1, i + 1)];
-      ctx.lineTo(board.x + (i + 0.5) * COL, board.y + board.base[i] - (a + board.h[i] * 2 + c) / 4);
+    var n = board.h.length, i, cv = board.canvas;
+    /* Page coordinates, so the browser itself scrolls the drift with the card. */
+    var left = board.x + window.scrollX, top = board.y + window.scrollY - ABOVE;
+    if (board.left === null || Math.abs(left - board.left) > 0.3 || Math.abs(top - board.top) > 0.3) {
+      board.left = left; board.top = top;
+      cv.style.left = left + "px"; cv.style.top = top + "px";
     }
-    ctx.lineTo(board.x + board.w, board.y + board.base[n - 1]);
-    for (i = n - 1; i >= 0; i--) ctx.lineTo(board.x + (i + 0.5) * COL, board.y + board.base[i]);
-    ctx.closePath();
-    var g = ctx.createLinearGradient(0, board.y - board.cap, 0, board.y + 8);
+    if (board.y < -60 || board.y - ABOVE > H + 200) return;
+    var wide = Math.round(board.w * DPR), high = Math.round((ABOVE + BELOW) * DPR);
+    if (cv.width !== wide || cv.height !== high) {
+      cv.width = wide; cv.height = high;
+      cv.style.width = board.w + "px"; cv.style.height = ABOVE + BELOW + "px";
+    }
+    var c2 = cv.getContext("2d"), base = board.base, h = board.h;
+    c2.setTransform(DPR, 0, 0, DPR, 0, ABOVE * DPR);     // y = 0 is the card's top edge
+    c2.clearRect(0, -ABOVE, board.w, ABOVE + BELOW);
+    c2.beginPath();
+    c2.moveTo(0, base[0]);
+    for (i = 0; i < n; i++) {
+      var a = h[Math.max(0, i - 1)], c = h[Math.min(n - 1, i + 1)];
+      c2.lineTo((i + 0.5) * COL, base[i] - (a + h[i] * 2 + c) / 4);
+    }
+    c2.lineTo(board.w, base[n - 1]);
+    for (i = n - 1; i >= 0; i--) c2.lineTo((i + 0.5) * COL, base[i]);
+    c2.closePath();
+    var g = c2.createLinearGradient(0, -board.cap, 0, 8);
     g.addColorStop(0, "rgba(232, 240, 248, .82)"); g.addColorStop(1, "rgba(170, 193, 216, .28)");
-    ctx.fillStyle = g; ctx.fill();
+    c2.fillStyle = g; c2.fill();
   }
 
   function draw(boards) {
