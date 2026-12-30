@@ -817,7 +817,7 @@ a.al-session__btn--join:hover { background: #fff; color: var(--ink); border-colo
 .al-snow ~ .al-stage { position: relative; z-index: 1; }
 
 /* ---------- Dark room: Add to calendar ----------
-   A round icon button that opens out to the left to show its label on hover
+   A round icon button that opens out to show its label on hover
    or keyboard focus. The label is always there for screen readers. */
 .al-body--dark .al-content .al-cal-btn {
   display: flex; align-items: center; flex: none; box-sizing: border-box;
@@ -856,12 +856,12 @@ a.al-session__btn--join:hover { background: #fff; color: var(--ink); border-colo
 .al-body--dark .al-content .al-book-private .al-cta__text { text-align: justify; -webkit-hyphens: auto; hyphens: auto; }
 .al-body--dark .al-content .al-book-private .al-widget__title { width: 100%; text-align: center; }
 
-/* dark room: Schedule heading centred, calendar button stays on the right.
+/* dark room: Schedule heading centred, calendar button on the left.
    Where the opened button would reach the heading, the heading fades out. */
 .al-body--dark .al-content .al-widget__head:has(> .al-cal-btn) { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; }
 .al-body--dark .al-content .al-widget__head:has(> .al-cal-btn) > * { grid-area: 1 / 1; }
 .al-body--dark .al-content .al-widget__head:has(> .al-cal-btn) > .al-widget__title { justify-self: center; transition: opacity .2s ease; }
-.al-body--dark .al-content .al-widget__head > .al-cal-btn { justify-self: end; }
+.al-body--dark .al-content .al-widget__head > .al-cal-btn { justify-self: start; }
 @media (max-width: 1200px) {
   .al-body--dark .al-content .al-widget__head:has(.al-cal-btn:hover, .al-cal-btn:focus-visible) .al-widget__title { opacity: 0; }
 }
