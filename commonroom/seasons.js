@@ -30,14 +30,18 @@
         { k: 0.25, size: [3, 4.3], pace: 0.34, blur: 30, alpha: [0.55, 0.7], share: 0.9 }
       ],
       lands: 1, tallest: 30, lift: [14, 26],
-      colours: ["#f2b8c6", "#eda3b6", "#f7cfd8", "#e58fa6", "#fbe3e7"]
+      base: "#dc8ca3", colours: ["#f2b8c6", "#eda3b6", "#f7cfd8", "#e58fa6", "#fbe3e7"]
     },
     autumn: {
-      near: [8, 13], fall: [26, 42], breeze: 6, gust: 9, rock: 34, thick: 0.34,
+      near: [6.5, 10], fall: [26, 42], breeze: 6, gust: 9, rock: 34, thick: 0.2,
       many: function () { return 5 + W * 0.011; }, rest: function (w) { return Math.min(64, 6 + w * 0.07); },
-      depths: [{ k: 0.35, size: [4.5, 7], pace: 0.5, blur: 4, alpha: [0.4, 0.6], share: 0.8 }],
-      lands: 0.6, tallest: 26, lift: [12, 22],
-      colours: ["#b5482a", "#d07a2c", "#8e2430", "#e0a040", "#a35a24", "#6f1a2c"]
+      depths: [
+        { k: 0.62, size: [5, 7], pace: 0.72, blur: 9, alpha: [0.7, 0.85], share: 0.8 },
+        { k: 0.4, size: [4.2, 5.8], pace: 0.5, blur: 19, alpha: [0.6, 0.75], share: 0.9 },
+        { k: 0.25, size: [3.5, 5], pace: 0.34, blur: 30, alpha: [0.55, 0.7], share: 0.9 }
+      ],
+      lands: 1, tallest: 26, lift: [12, 22],
+      base: "#6a2018", colours: ["#b5482a", "#d07a2c", "#8e2430", "#e0a040", "#a35a24", "#6f1a2c"]
     }
   };
   var kind = KINDS[season];
@@ -93,7 +97,8 @@
      ==================================================================== */
   var air = [], due = [], nextLift = 12, sprites = [];
 
-  /* A petal: a soft teardrop with a small notch at its tip, from a formula. */
+  /* A petal: a soft teardrop with a small notch at its tip, from a formula.
+     Autumn uses the same shape in its own colours. kind.base tints the narrow end. */
   function petalSprite(colour) {
     var c = document.createElement("canvas"); c.width = c.height = 64;
     var g = c.getContext("2d");
@@ -105,19 +110,8 @@
     }
     g.closePath();
     var s = g.createLinearGradient(5, 0, 59, 0);
-    s.addColorStop(0, "#dc8ca3"); s.addColorStop(0.6, colour); s.addColorStop(1, colour);
+    s.addColorStop(0, kind.base); s.addColorStop(0.6, colour); s.addColorStop(1, colour);
     g.fillStyle = s; g.fill();
-    return c;
-  }
-  function leafSprite(img, colour) {
-    var c = document.createElement("canvas"); c.width = c.height = 64;
-    var g = c.getContext("2d"), f = 60 / Math.max(img.width, img.height);
-    g.drawImage(img, 32 - img.width * f / 2, 32 - img.height * f / 2, img.width * f, img.height * f);
-    g.globalCompositeOperation = "source-in"; g.fillStyle = colour; g.fillRect(0, 0, 64, 64);
-    g.globalCompositeOperation = "source-atop";      // light from the low sun on one side
-    var s = g.createLinearGradient(0, 0, 64, 64);
-    s.addColorStop(0, "rgba(255, 220, 150, .28)"); s.addColorStop(1, "rgba(40, 8, 10, .35)");
-    g.fillStyle = s; g.fillRect(0, 0, 64, 64);
     return c;
   }
   /* Out of focus: the piece averaged over a disc, as a lens would do it. Drawn
@@ -156,7 +150,7 @@
       while (due[z] >= 1) {
         due[z]--;
         var p = piece(z);
-        if (!z && season === "spring" && board) {
+        if (!z && board) {
           var held = resting.length / kind.rest(board.w), drift = kind.breeze * (board.y - p.y) / p.v;
           /* bare: most near petals start upwind of the Notice Board. Full: they fall beside it. */
           if (held < 0.7 && Math.random() < 0.75) p.x = board.x + rnd(0, board.w) - drift;
@@ -476,16 +470,8 @@
 
   function start() {
     if (season === "summer") { makeGlow(); run(); return; }
-    if (season === "spring") {
-      sprites = kind.colours.map(function (c) { return atDepths(petalSprite(c)); });
-      run(); return;
-    }
-    var img = new Image();              // the leaf: Font Awesome Free, CC BY 4.0
-    img.onload = function () {
-      sprites = kind.colours.map(function (c) { return atDepths(leafSprite(img, c)); });
-      run();
-    };
-    img.src = "/assets/icons/leaf.svg";
+    sprites = kind.colours.map(function (c) { return atDepths(petalSprite(c)); });
+    run();
   }
 
   if (season !== "summer" && !kind) return;
