@@ -894,3 +894,6 @@ a.al-session__btn--join:hover { background: #fff; color: var(--ink); border-colo
 @media (min-width: 781px) {
   .al-body--dark .al-schedule--cols .al-session__time, .al-body--dark .al-schedule--cols .al-session__zones { position: relative; left: -10px; text-align: center; }
 }
+
+/* dark room: airier lines in the Private session description */
+.al-body--dark .al-content .al-book-private .al-cta__text { line-height: 1.85; }
