@@ -813,7 +813,7 @@ a.al-session__btn--join:hover { background: #fff; color: var(--ink); border-colo
 /* dark room: Private session is see-through midnight blue with a glass edge: a
    hairline that catches the light at the top left, fades along the sides and
    glints faintly at the bottom right. Drawn as a masked gradient ring. */
-.al-body--dark .al-content .al-book-private { position: relative; background: rgba(8, 11, 33, .45); border-color: transparent; }
+.al-body--dark .al-content .al-book-private { position: relative; background: rgba(8, 11, 33, .45); border-color: transparent; -webkit-backdrop-filter: blur(1.5px); backdrop-filter: blur(1.5px); }
 .al-body--dark .al-content .al-book-private::before {
   content: ""; position: absolute; inset: -1px; padding: .75px; border-radius: inherit; pointer-events: none;
   background: linear-gradient(145deg, rgba(180, 200, 235, .15), rgba(163, 189, 214, .08) 35%, rgba(163, 189, 214, .04) 65%, rgba(180, 200, 235, .1));
