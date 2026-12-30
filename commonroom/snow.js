@@ -188,6 +188,22 @@
     return false;
   }
 
+  /* A card scrolled off the top keeps gathering: no flakes are drawn up there, so
+     let the number that would have landed settle at random spots instead. */
+  function pileUnseen(board, dt) {
+    if (board.y > -4 || time < 6) return;
+    var top = board.y + window.scrollY + 30;        // how far a flake falls to reach the card
+    function rate(count, speed, share) {            // landings per second
+      var hit = share * Math.min(1, board.w / (W + 80));
+      return count * speed * hit / (hit * top + (1 - hit) * (H + 40));
+    }
+    board.due = (board.due || 0) + dt * (rate(near.length, 34, 0.68) + rate(far.length, 15, 0.35));
+    while (board.due >= 1) {
+      board.due--;
+      land(board, { x: board.x + Math.random() * board.w, r: Math.random() < 0.75 ? rnd(1.1, 2.3) : rnd(0.6, 1.3) });
+    }
+  }
+
   /* ---------- the cursor ---------- */
   function puff(x, y, vx, vy, mass) {
     if (loose.length > 260) return false;
@@ -299,7 +315,7 @@
       }
     }
 
-    for (b = 0; b < boards.length; b++) { push(boards[b], dt); slump(boards[b], dt); relax(boards[b]); }
+    for (b = 0; b < boards.length; b++) { pileUnseen(boards[b], dt); push(boards[b], dt); slump(boards[b], dt); relax(boards[b]); }
     mouse.px = mouse.x; mouse.py = mouse.y;
 
     for (i = loose.length - 1; i >= 0; i--) {
