@@ -5,7 +5,8 @@
  * a drift. The drift is a row of thin columns: snow slides from a column to a
  * lower neighbour when the slope is too steep, and whatever slides past the
  * end of the board drops off the side as loose flakes. Now and then an
- * overloaded end gives way.
+ * overloaded end gives way. The cursor ploughs through the drift: a slow pass
+ * nudges the snow along, a fast one throws it into the air.
  *
  * Visitors who ask their device for reduced motion get a still drift instead.
  * To remove the snow, delete this file's <script> tag from the room page.
@@ -28,6 +29,7 @@
   var far = [], near = [], loose = [];
   var h = new Float32Array(0), base = new Float32Array(0);
   var spill = [0, 0];     // snow pushed past the left / right end, not yet dropped
+  var mouse = { x: 0, y: 0, px: 0, py: 0, on: false };
   var slide = null, nextSlide = 9;
   var time = 0, lastScroll = window.scrollY, last = 0;
 
@@ -141,6 +143,62 @@
     else spill[i < h.length / 2 ? 0 : 1] += amount * 0.4;   // full: it leaves at the end
   }
 
+  /* ---------- the cursor ---------- */
+  function puff(x, y, vx, vy, mass) {
+    if (loose.length > 260) return false;
+    loose.push({ x: x, y: y, vx: vx, vy: vy, r: rnd(0.9, 2), a: rnd(0.45, 0.8), m: mass });
+    return true;
+  }
+
+  function push(board, dt) {
+    var x0 = mouse.px, y0 = mouse.py, dx = mouse.x - x0, dy = mouse.y - y0;
+    mouse.px = mouse.x; mouse.py = mouse.y;
+    var dist = Math.sqrt(dx * dx + dy * dy);
+    if (!mouse.on || dist < 0.5) return;
+    var speed = Math.min(dist / dt, 3200), n = h.length;
+    var force = Math.min(1, speed / 1600);          // 0 = barely moving, 1 = a hard swipe
+    var dir = Math.abs(dx) < 0.5 ? 0 : (dx > 0 ? 1 : -1);
+    var steps = Math.max(1, Math.ceil(dist / COL));
+    var reach = Math.round(2 + force * 4);          // columns touched either side of the tip
+    var carry = Math.round(3 + force * 11);         // columns the snow is shoved ahead
+    var grip = (0.08 + force * 0.6) / Math.sqrt(reach);
+
+    for (var q = 1; q <= steps; q++) {
+      var x = x0 + dx * q / steps, y = y0 + dy * q / steps;
+      if (x < board.x - 6 || x > board.x + board.w + 6) continue;
+      var c = column(board, x);
+      if (y < surface(board, c) - 7 || y > board.y + base[c] + 12) continue;
+      for (var k = -reach; k <= reach; k++) {
+        var i = c + k;
+        if (i < 0 || i >= n || h[i] < 0.3) continue;
+        var take = h[i] * grip * (1 - Math.abs(k) / (reach + 1)), mass = take * COL;
+        h[i] -= take;
+        /* the faster the pass, the more of it goes up instead of along */
+        var thrown = mass * Math.max(0, force - 0.2) * 0.8;
+        if (thrown > 0 && Math.random() < thrown / 14) {
+          if (puff(x + rnd(-6, 6), surface(board, i) - 2, dx / dt * rnd(0.06, 0.16) + rnd(-12, 12),
+              -rnd(20, 45 + force * 60), 14)) mass -= Math.min(mass, 14);
+        }
+        var to = i + dir * carry;
+        if (to < 0 || to >= n) {
+          var side = to < 0 ? 0 : 1;
+          if (force > 0.2 && Math.random() < mass / 14) puff(side ? board.x + board.w + 2 : board.x - 2,
+            board.y - rnd(0, 6), dir * rnd(20, 60 + force * 170), -rnd(0, 20 + force * 50), 0);
+          else spill[side] += mass * 0.5;
+        } else if (h[to] < cap * 2.6) h[to] += mass / COL;
+        else puff(board.x + to * COL, surface(board, to) - 2, dir * rnd(10, 60), -rnd(15, 50), mass);
+      }
+    }
+  }
+
+  if (!still) {
+    window.addEventListener("pointermove", function (e) {
+      if (!mouse.on) { mouse.px = e.clientX; mouse.py = e.clientY; mouse.on = true; }
+      mouse.x = e.clientX; mouse.y = e.clientY;
+    }, { passive: true });
+    document.documentElement.addEventListener("pointerleave", function () { mouse.on = false; });
+  }
+
   /* ---------- one step ---------- */
   function step(dt) {
     time += dt;
@@ -171,12 +229,19 @@
       else if (moved > 0 && f.y < -80) { f.y = rnd(0, H); f.x = rnd(-40, W + 40); }
     }
 
-    if (board) { slump(board, dt); relax(board); }
+    if (board) { push(board, dt); slump(board, dt); relax(board); }
 
     for (i = loose.length - 1; i >= 0; i--) {
       f = loose[i];
       f.vy = Math.min(f.vy + 70 * dt, 72); f.vx *= 1 - 0.6 * dt;
-      f.x += (f.vx + wind * 0.3) * dt; f.y += f.vy * dt - moved;
+      var from = f.y;
+      f.x += (f.vx + wind * 0.3) * dt; f.y += f.vy * dt;
+      /* thrown snow that comes down on the board joins the drift again */
+      if (board && f.vy > 0 && f.x > board.x && f.x < board.x + board.w) {
+        var c = column(board, f.x), top2 = surface(board, c);
+        if (from <= top2 + 3 && f.y >= top2) { if (f.m) settle(c, f.m); loose.splice(i, 1); continue; }
+      }
+      f.y -= moved;
       if (f.y > H + 20) loose.splice(i, 1);
     }
     return board;
