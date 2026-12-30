@@ -924,3 +924,10 @@ a.al-session__btn--join:hover { background: #fff; color: var(--ink); border-colo
 .al-body--dark .al-glass { transition: none; }
 .al-remembered .al-login, .al-remembered .al-sign, .al-remembered .al-links { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) { .al-body--dark .al-drop { animation: none; } }
+
+/* dark room: the Book a private session button breathes gently; it stops while
+   the pointer or keyboard is on it so the hover style shows. */
+@keyframes al-breathe { 0%, 100% { background-color: rgba(163, 193, 220, 0); } 50% { background-color: rgba(163, 193, 220, .24); } }
+.al-body--dark .al-content .al-book-private .al-cta__btn { animation: al-breathe 4.5s ease-in-out infinite; }
+.al-body--dark .al-content .al-book-private .al-cta__btn:hover, .al-body--dark .al-content .al-book-private .al-cta__btn:focus-visible { animation: none; }
+@media (prefers-reduced-motion: reduce) { .al-body--dark .al-content .al-book-private .al-cta__btn { animation: none; } }
