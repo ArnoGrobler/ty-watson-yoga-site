@@ -11,6 +11,9 @@
  * nudges the snow along, a fast one throws it into the air. Falling flakes near
  * its path are swept along in the same way, then drift back into their fall.
  *
+ * The snow waits until the room has finished loading: the page sets the class
+ * "al-loaded" on <body> and fires "al:loaded" (see alCascade in the room page).
+ *
  * Visitors who ask their device for reduced motion get a still drift instead.
  * To remove the snow, delete this file's <script> tag from the room page.
  */
@@ -391,13 +394,19 @@
     draw(boards);
   }
 
-  resize();
-  window.addEventListener("resize", function () { resize(); if (still) stillFrame(); });
-  if (still) {
-    window.addEventListener("scroll", stillFrame, { passive: true });
-    new MutationObserver(stillFrame).observe(document.getElementById("content"), { attributes: true, childList: true });
-    stillFrame();
-  } else {
-    requestAnimationFrame(frame);
+  function start() {
+    resize();
+    lastScroll = window.scrollY; last = performance.now();
+    window.addEventListener("resize", function () { resize(); if (still) stillFrame(); });
+    if (still) {
+      window.addEventListener("scroll", stillFrame, { passive: true });
+      new MutationObserver(stillFrame).observe(document.getElementById("content"), { attributes: true, childList: true });
+      stillFrame();
+    } else {
+      requestAnimationFrame(frame);
+    }
   }
+
+  if (document.body.classList.contains("al-loaded")) start();
+  else document.addEventListener("al:loaded", start, { once: true });
 })();
