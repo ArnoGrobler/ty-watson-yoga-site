@@ -921,7 +921,7 @@ a.al-session__btn--join:hover { background: #fff; color: var(--ink); border-colo
 .al-body--dark .al-content .al-schedule--cols .al-session__time, .al-body--dark .al-content .al-schedule--cols .al-session__zones,
 .al-body--dark .al-content .al-schedule--cols .al-session__title,
 .al-body--dark .al-content .al-dispatch__by, .al-body--dark .al-content .al-book__author, .al-body--dark .al-links {
-  font-family: var(--read); font-weight: 400; letter-spacing: .005em;
+  font-family: var(--read); font-weight: 400; letter-spacing: .025em;
 }
 .al-body--dark .al-content .al-header__by, .al-body--dark .al-login__by { font-size: 15px; }
 .al-body--dark .al-content .al-cta__text { font-size: 15px; color: rgba(241, 235, 230, .8); }
@@ -930,8 +930,14 @@ a.al-session__btn--join:hover { background: #fff; color: var(--ink); border-colo
 .al-body--dark .al-content .al-schedule--cols .al-session__zones, .al-body--dark .al-content .al-schedule--cols .al-session__title { font-size: 13px; }
 .al-body--dark .al-content .al-dispatch__by { font-size: 13px; }
 .al-body--dark .al-content .al-book__author { font-size: 12.5px; }
-.al-body--dark .al-content .al-book-private .al-cta__text { font-size: 14.5px; }   /* the size at which its justified lines fill most evenly */
+.al-body--dark .al-content .al-book-private .al-cta__text { font-size: 14px; }   /* the size at which its justified lines fill most evenly */
 
 /* dark room: the small blue headings a step bigger */
 .al-body--dark .al-content .al-note__k, .al-body--dark .al-content .al-dispatch__kicker { font-size: 13.5px; letter-spacing: .1em; }
 .al-body--dark .al-updates > .al-note > .al-note__list > .al-note__item:not(:first-child) { gap: 10px; }
+/* no single word left alone on a paragraph's last line; the small schedule
+   text keeps tighter letters on phones, where the workshop row is a close fit */
+.al-body--dark .al-updates > .al-note > .al-note__list > .al-note__item:not(:first-child) .al-note__t { text-wrap: pretty; }
+@media (max-width: 640px) {
+  .al-body--dark .al-content .al-schedule--cols .al-session__zones, .al-body--dark .al-content .al-schedule--cols .al-session__title { font-size: 12.5px; letter-spacing: .01em; }
+}
