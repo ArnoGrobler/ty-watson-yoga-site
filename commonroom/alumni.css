@@ -730,3 +730,9 @@ a.al-session__btn--join:hover { background: #fff; color: var(--ink); border-colo
 /* links and hover */
 .al-body--dark .al-content .al-note__t a, .al-body--dark .al-content .al-cta__text a { text-decoration-color: var(--accent); }
 .al-body--dark .al-dispatch:hover { border-color: var(--accent); }
+
+/* no outer panel once a dark room is open: the cards sit straight on the page */
+.al-body--dark .al-glass.expanded {
+  background: none; border-color: transparent;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
