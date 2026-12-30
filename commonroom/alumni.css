@@ -806,3 +806,7 @@ a.al-session__btn--join:hover { background: #fff; color: var(--ink); border-colo
   .al-body--dark .al-schedule--cols .al-session__btn { justify-self: end; }
 }
 @media (max-width: 640px) { .al-body--dark .al-content .al-schedule--cols .al-session__title { font-size: 13px; } }
+
+/* dark room: Private session stands out in a deeper, more solid winter blue */
+.al-body--dark .al-content .al-book-private { background: rgba(58, 84, 118, .62); border-color: rgba(163, 193, 220, .34); }
+.al-body--dark .al-content .al-book-private .al-cta__text { color: var(--ink); }
