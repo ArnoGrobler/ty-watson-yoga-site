@@ -628,3 +628,81 @@ a.al-session__btn--join:hover { background: #fff; color: var(--ink); border-colo
 .al-modal__body p, .al-modal__body li { font-size: 15px; line-height: 1.65; margin: 0 0 12px; }
 .al-modal__body a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
 @media (max-width: 640px) { .al-modal { padding: 12px; } .al-modal__dialog { padding: 56px 22px 28px; max-height: 90vh; } }
+
+/* ---------- Dark mode (a room opts in with class al-body--dark) ----------
+   Near-black page, charcoal cards one step lighter, warm off-white text.
+   Only a trace of the site's burgundy and indigo behind the glass. The
+   colour variables are swapped, so every rule that uses them follows. */
+.al-body--dark {
+  color-scheme: dark;
+  --ink: #f1ebe6;
+  --black: #f1ebe6;
+  --ink-soft: rgba(241, 235, 230, .66);
+  --hair: rgba(241, 235, 230, .13);
+  --line: rgba(241, 235, 230, .13);
+  --tint: rgba(241, 235, 230, .05);
+  --night: #131114;
+  background-color: var(--night);
+  background-image:
+    radial-gradient(60% 45% at 10% 0%,  rgba(96, 22, 44, .34), transparent 70%),
+    radial-gradient(55% 45% at 95% 15%, rgba(44, 60, 104, .30), transparent 70%),
+    radial-gradient(60% 45% at 80% 100%, rgba(96, 22, 44, .24), transparent 70%);
+}
+/* outer panel almost disappears; the cards carry the grouping */
+.al-body--dark .al-glass, .al-body--dark .al-glass.expanded {
+  background: rgba(255, 255, 255, .025); border-color: rgba(255, 255, 255, .07);
+}
+.al-body--dark .al-content .al-updates, .al-body--dark .al-content .al-zoom,
+.al-body--dark .al-content .al-widget, .al-body--dark .al-banner {
+  background: rgba(255, 255, 255, .065); border-color: rgba(255, 255, 255, .09);
+}
+/* notice board: text straight on the card, no box within a box */
+.al-body--dark .al-note { background: none; border-left-color: rgba(241, 235, 230, .4); border-radius: 0; padding-top: 2px; padding-bottom: 2px; }
+.al-body--dark .al-dispatch, .al-body--dark .al-content .al-file { background: rgba(255, 255, 255, .04); border-color: var(--hair); }
+.al-body--dark .al-dispatch:hover, .al-body--dark .al-content .al-file:hover { background: rgba(255, 255, 255, .09); }
+.al-week--locked .al-dispatch::after { border-radius: 5px; }
+.al-body--dark .al-week--locked .al-dispatch::after { background: rgba(19, 17, 20, .55); }
+/* password screen */
+.al-body--dark .al-login__input { background: rgba(255, 255, 255, .07); border-color: rgba(241, 235, 230, .28); }
+.al-body--dark .al-login__err { color: #f2b3bd; }
+/* buttons: off-white outline; the main ones filled off-white */
+.al-body--dark .al-content .al-cal-btn, .al-body--dark .al-content .al-cta__btn {
+  background: transparent; border-color: rgba(241, 235, 230, .5); color: var(--ink);
+}
+.al-body--dark .al-login__btn, .al-body--dark .al-session__btn--join,
+.al-body--dark .al-content .al-cal-btn:hover, .al-body--dark .al-content .al-cta__btn:hover {
+  background: var(--ink); border-color: var(--ink); color: var(--night);
+}
+.al-body--dark a.al-session__btn--join:hover { background: transparent; border-color: var(--ink); color: var(--ink); }
+.al-body--dark .al-session__btn--waiting { background: transparent; border-color: var(--hair); color: var(--ink-soft); }
+/* Terms & Conditions window */
+.al-body--dark .al-modal__overlay { background: rgba(0, 0, 0, .6); }
+.al-body--dark .al-modal__dialog { background: #1f1c21; border-color: rgba(255, 255, 255, .1); }
+.al-body--dark .al-modal__close:hover, .al-body--dark .al-modal__close:focus-visible { color: var(--night); }
+
+/* ---------- Schedule in columns: date, time, session, button ----------
+   Opt-in with al-schedule--cols. Eastern time sits under the Paris time. */
+.al-schedule--cols .al-session {
+  display: grid; grid-template-columns: 118px 168px 1fr auto; column-gap: 20px; row-gap: 1px;
+  grid-template-areas: "date time title btn" "date zones title btn";
+  align-items: baseline; padding: 16px 0; position: relative;
+}
+.al-schedule--cols .al-session__date { grid-area: date; min-width: 0; font-size: 17px; white-space: nowrap; }
+.al-schedule--cols .al-session__time { grid-area: time; font-size: 17px; white-space: nowrap; }
+.al-schedule--cols .al-session__title { grid-area: title; font-size: 17px; font-weight: 400; }
+.al-schedule--cols .al-session__zones { grid-area: zones; font-size: 15px; white-space: nowrap; }
+.al-schedule--cols .al-session__btn { grid-area: btn; align-self: center; margin: 0; }
+/* the green dot hangs in the margin so every date lines up */
+.al-content .al-schedule--cols .al-session.is-next .al-session__date::before { position: absolute; left: -15px; top: 23px; margin: 0; }
+@media (max-width: 780px) {
+  .al-schedule--cols .al-session {
+    grid-template-columns: 1fr auto; column-gap: 8px;
+    grid-template-areas: "date time" "title zones" "btn btn";
+  }
+  .al-schedule--cols .al-session__time, .al-schedule--cols .al-session__zones { text-align: right; }
+  .al-schedule--cols .al-session__title { font-size: 16px; white-space: nowrap; }
+  .al-schedule--cols .al-session__zones { font-size: 14px; }
+  .al-schedule--cols .al-session__btn { justify-self: stretch; text-align: center; margin-top: 12px; padding: 11px 14px; font-size: 13px; }
+}
+/* a few lines of context under a dispatch */
+.al-week > .al-note__t { margin: 14px 2px 0; }
