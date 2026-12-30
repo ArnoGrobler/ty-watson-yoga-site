@@ -745,3 +745,8 @@ a.al-session__btn--join:hover { background: #fff; color: var(--ink); border-colo
   .al-body--dark .al-book-private .al-cta__btn { margin-top: auto; padding-left: 8px; padding-right: 8px; box-sizing: border-box; }
   .al-body--dark .al-schedule--cols .al-session { grid-template-columns: 104px 132px 1fr auto; column-gap: 14px; }
 }
+
+/* dark room: larger card headers */
+.al-body--dark .al-content .al-updates__label, .al-body--dark .al-content .al-widget__title { font-size: 18px; letter-spacing: .1em; }
+/* level with the Schedule header, whose row is as tall as its button */
+@media (min-width: 900px) { .al-body--dark .al-book-private .al-widget__title { line-height: 29px; } }
