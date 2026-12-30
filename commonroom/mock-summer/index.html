@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Summer Series 2027 (mock)</title>
 </head>
-<body style="background:#101f27">
+<body style="background:#0a162b">
 <!-- MOCK, for looking at only. It borrows the live Winter room (layout, content
      and password) and dresses it for Summer, so it always matches Winter. The
      dates and text are Winter's. Colours: seasons.css. Movement: seasons.js. -->
@@ -16,7 +16,7 @@ fetch("/commonroom/winter-series-2027/", { cache: "no-store" }).then(function (r
     .replace(/Winter Series 2027/g, "Summer Series 2027")
     .replace("</title>", " (mock)</title>")
     .replace('.innerHTML = html;', '.innerHTML = html.replace(/Winter Series/g, "Summer Series");')
-    .replace("</head>", '<link rel="stylesheet" href="/commonroom/seasons.css?v=3"></head>')
+    .replace("</head>", '<link rel="stylesheet" href="/commonroom/seasons.css?v=6"></head>')
     .replace('class="al-body al-body--dark"', 'class="al-body al-body--dark al-season al-summer" data-season="summer"')
     .replace(/\/commonroom\/snow\.js\?v=\d+/, "/commonroom/seasons.js?v=3");
   document.open(); document.write(page); document.close();

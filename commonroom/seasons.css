@@ -47,19 +47,22 @@
 .al-spring .al-modal__dialog { background: #f7f5ee; border-color: rgba(38, 53, 44, .12); }
 .al-spring .al-modal__overlay { background: rgba(38, 53, 44, .35); }
 
-/* ---------- Summer: dusk, the last peach light on the horizon ---------- */
+/* ---------- Summer: sunset, evening blue above and the last light on the horizon ---------- */
 .al-body--dark.al-summer {
-  --night: #101f27;
+  --night: #0b1a33;
   --accent: #f0b48c; --accent-soft: rgba(243, 190, 152, .92);
   --accent-edge: rgba(244, 200, 166, .1); --accent-top: rgba(244, 200, 166, .18);
-  --card-tint: rgba(9, 32, 42, .5);
+  --card-tint: rgba(6, 18, 38, .5);
   --edge-a: rgba(244, 200, 166, .2); --edge-b: rgba(244, 200, 166, .1); --edge-c: rgba(244, 200, 166, .05);
   --pulse: rgba(240, 180, 140, .22);
-  background-color: #101f27;
+  background-color: #0a162b;
   background-image:
-    radial-gradient(60% 45% at 8% 0%, rgba(24, 58, 78, .5), transparent 70%),
-    radial-gradient(90% 34% at 74% 108%, rgba(246, 164, 116, .42), rgba(226, 128, 104, .16) 50%, transparent 100%),
-    linear-gradient(180deg, #0e1c25 0%, #12282f 48%, #21363a 74%, #4a3f3f 100%);
+    /* the sun just gone, low on the right, then its wider glow */
+    radial-gradient(46% 20% at 72% 106%, rgba(255, 190, 120, .42), transparent 100%),
+    radial-gradient(95% 40% at 70% 110%, rgba(240, 146, 72, .4), rgba(214, 128, 70, .14) 52%, transparent 100%),
+    /* the sky: deep evening blue, softer blue, blue-grey, amber at the horizon
+       (no pink: blue into pink turns purple in between) */
+    linear-gradient(180deg, #060e20 0%, #0b1a33 32%, #15304c 56%, #2f4656 74%, #5f5a54 89%, #86644c 100%);
 }
 
 /* ---------- Autumn: late afternoon, low golden sun ---------- */
@@ -79,5 +82,7 @@
 }
 
 /* locked dispatches take the season's own shade */
-.al-body--dark.al-summer .al-week--locked .al-dispatch::after { background: rgba(16, 38, 46, .5); }
+.al-body--dark.al-summer .al-week--locked .al-dispatch::after { background: rgba(14, 30, 50, .45); }
 .al-body--dark.al-autumn .al-week--locked .al-dispatch::after { background: rgba(34, 18, 17, .5); }
+/* the footer sits on the brightest part of the sunset */
+.al-body--dark.al-summer .al-sign, .al-body--dark.al-summer .al-links, .al-body--dark.al-summer .al-links a { color: var(--ink); opacity: 1; }
