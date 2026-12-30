@@ -706,3 +706,27 @@ a.al-session__btn--join:hover { background: #fff; color: var(--ink); border-colo
 }
 /* a few lines of context under a dispatch */
 .al-week > .al-note__t { margin: 14px 2px 0; }
+
+/* ---------- Winter blue: one quiet accent on the dark room ----------
+   A pale frost blue on the window edges, the small labels and the links.
+   Headings, text and buttons stay off-white. */
+.al-body--dark {
+  --accent: #a3c1dc;
+  --accent-soft: rgba(163, 193, 220, .85);
+  --accent-edge: rgba(163, 193, 220, .20);
+  --accent-top: rgba(163, 193, 220, .50);
+}
+/* windows: a faint blue edge, a touch brighter along the top like light on glass */
+.al-body--dark .al-content .al-updates, .al-body--dark .al-content .al-zoom,
+.al-body--dark .al-content .al-widget, .al-body--dark .al-banner, .al-body--dark .al-modal__dialog {
+  border-color: var(--accent-edge); border-top-color: var(--accent-top);
+}
+.al-body--dark .al-login__input { border-color: rgba(163, 193, 220, .45); }
+.al-body--dark .al-login__input:focus { border-color: var(--accent); }
+/* notice board rule and the small labels */
+.al-body--dark .al-note { border-left-color: var(--accent); }
+.al-body--dark .al-note__k, .al-body--dark .al-banner__k,
+.al-body--dark .al-content .al-dispatch__kicker, .al-body--dark .al-content .al-week__lock { color: var(--accent-soft); opacity: 1; }
+/* links and hover */
+.al-body--dark .al-content .al-note__t a, .al-body--dark .al-content .al-cta__text a { text-decoration-color: var(--accent); }
+.al-body--dark .al-dispatch:hover { border-color: var(--accent); }
