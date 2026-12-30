@@ -751,19 +751,21 @@ a.al-session__btn--join:hover { background: #fff; color: var(--ink); border-colo
 /* level with the Schedule header, whose row is as tall as its button */
 @media (min-width: 900px) { .al-body--dark .al-book-private .al-widget__title { line-height: 29px; } }
 
-/* dark room: roomier Schedule card; the green dot sits right after its date,
-   inside the content, instead of hanging in the margin */
+/* dark room: roomier Schedule card. Every row keeps a small gutter on the left;
+   the green dot sits in it, level with the card header, so the dates line up */
 .al-body--dark .al-widget:has(> .al-schedule--cols) { padding: 30px 32px; }
-.al-body--dark .al-content .al-schedule--cols .al-session.is-next .al-session__date::before { content: none; }
-.al-body--dark .al-content .al-schedule--cols .al-session.is-next .al-session__date::after {
-  content: ""; display: inline-block; width: 8px; height: 8px; margin-left: 9px;
-  border-radius: 50%; background: var(--open); vertical-align: .08em;
-}
+.al-body--dark .al-schedule--cols .al-session { padding-left: 20px; }
+.al-body--dark .al-content .al-schedule--cols .al-session.is-next .al-session__date::before { left: 0; }
 @media (min-width: 900px) {
-  .al-body--dark .al-schedule--cols .al-session { grid-template-columns: 114px 130px 1fr auto; }
+  .al-body--dark .al-schedule--cols .al-session { grid-template-columns: 98px 130px 1fr auto; }
   .al-body--dark .al-book-private { padding-top: 30px; padding-bottom: 30px; }
 }
-@media (max-width: 640px) { .al-body--dark .al-widget:has(> .al-schedule--cols) { padding: 26px 24px; } }
+@media (max-width: 640px) {
+  .al-body--dark .al-widget:has(> .al-schedule--cols) { padding: 26px 24px; }
+  .al-body--dark .al-schedule--cols .al-session { padding-left: 15px; }
+  .al-body--dark .al-schedule--cols .al-session__title { font-size: 15px; }
+  .al-body--dark .al-schedule--cols .al-session__zones { font-size: 13px; }
+}
 /* phones: keep the Schedule header and its button inside the card */
 @media (max-width: 640px) {
   .al-body--dark .al-content .al-updates__label, .al-body--dark .al-content .al-widget__title { font-size: 17px; letter-spacing: .08em; }
