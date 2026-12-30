@@ -648,8 +648,8 @@ a.al-session__btn--join:hover { background: #fff; color: var(--ink); border-colo
     radial-gradient(60% 45% at 8% 0%,  rgba(30, 42, 80, .30), transparent 70%),
     radial-gradient(55% 45% at 95% 15%, rgba(44, 60, 104, .30), transparent 70%),
     /* bottom right: a faint lamppost glow, a small warm core in a wide soft halo */
-    radial-gradient(16% 20% at 86% 88%, rgba(255, 196, 120, .05), transparent 100%),
-    radial-gradient(48% 52% at 86% 88%, rgba(226, 150, 72, .10), rgba(226, 150, 72, .035) 45%, transparent 100%);
+    radial-gradient(16% 20% at 86% 104%, rgba(255, 196, 120, .05), transparent 100%),
+    radial-gradient(48% 52% at 86% 104%, rgba(226, 150, 72, .10), rgba(226, 150, 72, .035) 45%, transparent 100%);
 }
 /* outer panel almost disappears; the cards carry the grouping */
 .al-body--dark .al-glass, .al-body--dark .al-glass.expanded {
