@@ -6,7 +6,8 @@
  * lower neighbour when the slope is too steep, and whatever slides past the
  * end of the board drops off the side as loose flakes. Now and then an
  * overloaded end gives way. The cursor ploughs through the drift: a slow pass
- * nudges the snow along, a fast one throws it into the air.
+ * nudges the snow along, a fast one throws it into the air. Falling flakes near
+ * its path are swept along in the same way, then drift back into their fall.
  *
  * Visitors who ask their device for reduced motion get a still drift instead.
  * To remove the snow, delete this file's <script> tag from the room page.
@@ -41,7 +42,7 @@
       x: rnd(-40, W + 40), y: anywhere ? rnd(-H, H) : rnd(-60, -5),
       r: isNear ? rnd(1.1, 2.3) : rnd(0.6, 1.3),
       v: isNear ? rnd(24, 44) : rnd(10, 20),
-      p: rnd(0, 6.28), a: isNear ? rnd(0.4, 0.75) : rnd(0.15, 0.35)
+      vx: 0, vy: 0, p: rnd(0, 6.28), a: isNear ? rnd(0.4, 0.75) : rnd(0.15, 0.35)
     };
   }
 
@@ -191,6 +192,25 @@
     }
   }
 
+  /* Air dragged along by the cursor. Distant flakes (weight < 1) feel it less. */
+  function stir(list, weight, dt) {
+    var x0 = mouse.px, y0 = mouse.py, dx = mouse.x - x0, dy = mouse.y - y0, d2 = dx * dx + dy * dy;
+    if (!mouse.on || d2 < 0.25) return;
+    var speed = Math.sqrt(d2) / dt, top = Math.min(speed, 1800) / speed;
+    var ux = dx / dt * top, uy = dy / dt * top;
+    var reach = 45 + Math.min(speed, 1800) * 0.035;
+    for (var i = 0; i < list.length; i++) {
+      var f = list[i];
+      var t = Math.max(0, Math.min(1, ((f.x - x0) * dx + (f.y - y0) * dy) / d2));
+      var ox = f.x - (x0 + dx * t), oy = f.y - (y0 + dy * t), d = Math.sqrt(ox * ox + oy * oy);
+      if (d > reach) continue;
+      var pull = (1 - d / reach) * weight, blend = Math.min(1, 14 * dt), out = Math.min(speed, 1800) * 0.07 / (d + 1);
+      f.vx += (ux * 0.22 * pull + ox * out * pull - f.vx) * blend * pull;
+      f.vy += (uy * 0.22 * pull + oy * out * pull - f.vy) * blend * pull;
+    }
+  }
+  function ease(f, dt) { var k = Math.max(0, 1 - 1.5 * dt); f.vx *= k; f.vy *= k; }
+
   if (!still) {
     window.addEventListener("pointermove", function (e) {
       if (!mouse.on) { mouse.px = e.clientX; mouse.py = e.clientY; mouse.on = true; }
@@ -206,19 +226,22 @@
     var scroll = window.scrollY, moved = scroll - lastScroll; lastScroll = scroll;
     var board = findBoard(), i, f;
 
+    stir(far, 0.45, dt); stir(near, 1, dt); stir(loose, 1, dt);
+    if (!board) { mouse.px = mouse.x; mouse.py = mouse.y; }
+
     for (i = 0; i < far.length; i++) {
-      f = far[i];
-      f.x += (wind * 0.5 + Math.sin(time * 0.5 + f.p) * 5) * dt;
-      f.y += f.v * dt - moved * 0.35;
+      f = far[i]; ease(f, dt);
+      f.x += (wind * 0.5 + Math.sin(time * 0.5 + f.p) * 5 + f.vx) * dt;
+      f.y += (f.v + f.vy) * dt - moved * 0.35;
       if (f.y > H + 10) { f.y -= H + 20; f.x = rnd(-40, W + 40); }
       else if (moved > 0 && f.y < -H) f.y += H * 2;
     }
 
     for (i = 0; i < near.length; i++) {
-      f = near[i];
+      f = near[i]; ease(f, dt);
       var before = f.y;
-      f.x += (wind + Math.sin(time * 0.7 + f.p) * 9) * dt;
-      f.y += f.v * dt;
+      f.x += (wind + Math.sin(time * 0.7 + f.p) * 9 + f.vx) * dt;
+      f.y += (f.v + f.vy) * dt;
       if (board && f.x > board.x && f.x < board.x + board.w) {
         var top = surface(board, column(board, f.x));
         if (before <= top + 2 && f.y >= top) { land(board, f); near[i] = flake(true); continue; }
