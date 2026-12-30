@@ -13,7 +13,8 @@
  *
  * The snow waits until the room has finished loading: the page sets the class
  * "al-loaded" on <body> and fires "al:loaded" (see alCascade in the room page).
- * It then falls in from the top edge.
+ * It then forms above the title and falls through the whole page, on screen or
+ * not, so there is never a gap when someone scrolls.
  *
  * Visitors who ask their device for reduced motion get a still drift instead.
  * To remove the snow, delete this file's <script> tag from the room page.
@@ -23,6 +24,7 @@
 
   var COL = 3;            // width of one drift column, px
   var SLOPE = 0.55;       // steepest slope the snow can hold
+  var DEPTH = 0.35;       // distant flakes scroll this much of the page's movement
   var PACK = 9;           // how much drift one flake makes
   var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -41,19 +43,29 @@
   var far = [], near = [], loose = [];
   var drifts = new Map(); // one drift per card
   var mouse = { x: 0, y: 0, px: 0, py: 0, on: false };
-  var turn = 0, time = 0, lastScroll = window.scrollY, last = 0;
+  var dueNear = 0, dueFar = 0, turn = 0, time = 0, lastScroll = window.scrollY, last = 0;
 
   function rnd(a, b) { return a + Math.random() * (b - a); }
 
   /* ---------- set-up ---------- */
-  function flake(isNear, anywhere) {
+  /* A new flake, just above the top of the PAGE (not of the window), so snow
+     always forms above the title. y is measured from the top of the window. */
+  function flake(isNear) {
     return {
-      x: rnd(-40, W + 40), y: anywhere ? rnd(-H, H) : rnd(-60, -5),
+      x: rnd(-40, W + 40), y: -window.scrollY * (isNear ? 1 : DEPTH) - rnd(5, 30),
       r: isNear ? rnd(1.1, 2.3) : rnd(0.6, 1.3),
       v: isNear ? rnd(24, 44) : rnd(10, 20),
       vx: 0, vy: 0, skip: Math.random() < (isNear ? 0.68 : 0.35) ? 0 : (Math.random() < 0.6 ? 1 : 2),
       p: rnd(0, 6.28), a: isNear ? rnd(0.4, 0.75) : rnd(0.15, 0.35)
     };
+  }
+
+  /* A steady fall: new flakes form at an even rate, whatever part of the page is on screen. */
+  function snowfall(dt) {
+    dueNear += dt * Math.min(90, W * 0.055 + 12) * 34 / (H * 0.66);
+    dueFar += dt * Math.min(80, W * 0.05 + 10) * 15 / (H * 0.75);
+    while (dueNear >= 1) { dueNear--; near.push(flake(true)); }
+    while (dueFar >= 1) { dueFar--; far.push(flake(false)); }
   }
 
   function resize() {
@@ -62,10 +74,6 @@
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     small = W <= 780;
-    var nNear = Math.round(Math.min(90, W * 0.055 + 12)), nFar = Math.round(Math.min(80, W * 0.05 + 10));
-    while (near.length < nNear) near.push(flake(true, true));
-    while (far.length < nFar) far.push(flake(false, true));
-    near.length = nNear; far.length = nFar;
   }
 
   /* Every card that gathers snow, with its drift: h = snow depth per column,
@@ -181,27 +189,11 @@
       var top = surface(board, column(board, f.x));
       if (before <= top + 2 && f.y >= top) {
         if (f.skip > 0) { f.skip--; f.y = Math.max(f.y, top + 3); return false; }
-        if (top > -4) land(board, f);
+        land(board, f);
         return true;
       }
     }
     return false;
-  }
-
-  /* A card scrolled off the top keeps gathering: no flakes are drawn up there, so
-     let the number that would have landed settle at random spots instead. */
-  function pileUnseen(board, dt) {
-    if (board.y > -4 || time < 6) return;
-    var top = board.y + window.scrollY + 30;        // how far a flake falls to reach the card
-    function rate(count, speed, share) {            // landings per second
-      var hit = share * Math.min(1, board.w / (W + 80));
-      return count * speed * hit / (hit * top + (1 - hit) * (H + 40));
-    }
-    board.due = (board.due || 0) + dt * (rate(near.length, 34, 0.68) + rate(far.length, 15, 0.35));
-    while (board.due >= 1) {
-      board.due--;
-      land(board, { x: board.x + Math.random() * board.w, r: Math.random() < 0.75 ? rnd(1.1, 2.3) : rnd(0.6, 1.3) });
-    }
   }
 
   /* ---------- the cursor ---------- */
@@ -287,35 +279,31 @@
 
     stir(far, 0.45, dt); stir(near, 1, dt); stir(loose, 1, dt);
 
-    for (i = 0; i < far.length; i++) {
+    /* Flakes fall through the whole page, on screen or not, so scrolling never
+       uncovers an empty strip. They end at the bottom of the page. */
+    var below = Math.max(0, document.documentElement.scrollHeight - H - scroll);
+    for (i = far.length - 1; i >= 0; i--) {
       f = far[i]; ease(f, dt);
       var was = f.y;
       f.x += (wind * 0.5 + Math.sin(time * 0.5 + f.p) * 5 + f.vx) * dt;
       f.y += (f.v + f.vy) * dt;
-      if (caught(boards, f, was)) { far[i] = flake(false); continue; }
-      if (f.wait) { if (f.y > 0) f.wait = false; continue; }
-      f.y -= moved * 0.35;
-      if (f.y > H + 10) far[i] = flake(false);
-      else if (moved > 0 && f.y < -H) f.y += H * 2;
+      if (caught(boards, f, was)) { far.splice(i, 1); continue; }
+      f.y -= moved * DEPTH;
+      if (f.y > H + below * DEPTH + 10) far.splice(i, 1);
     }
 
-    for (i = 0; i < near.length; i++) {
+    for (i = near.length - 1; i >= 0; i--) {
       f = near[i]; ease(f, dt);
       var before = f.y;
       f.x += (wind + Math.sin(time * 0.7 + f.p) * 9 + f.vx) * dt;
       f.y += (f.v + f.vy) * dt;
-      if (caught(boards, f, before)) { near[i] = flake(true); continue; }
-      if (f.wait) { if (f.y > 0) f.wait = false; continue; }
+      if (caught(boards, f, before)) { near.splice(i, 1); continue; }
       f.y -= moved;
-      if (f.y > H + 10) near[i] = flake(true);
-      else if (moved > 0 && f.y < -80) {
-        /* scrolled off the top: reuse it on screen, or from the top edge while the first snow is still coming down */
-        if (time < H / 24) near[i] = flake(true);
-        else { f.y = rnd(0, H); f.x = rnd(-40, W + 40); }
-      }
+      if (f.y > H + below + 10) near.splice(i, 1);
     }
+    snowfall(dt);   // after the scroll shift above, so new flakes are not moved twice
 
-    for (b = 0; b < boards.length; b++) { pileUnseen(boards[b], dt); push(boards[b], dt); slump(boards[b], dt); relax(boards[b]); }
+    for (b = 0; b < boards.length; b++) { push(boards[b], dt); slump(boards[b], dt); relax(boards[b]); }
     mouse.px = mouse.x; mouse.py = mouse.y;
 
     for (i = loose.length - 1; i >= 0; i--) {
@@ -419,10 +407,6 @@
 
   function start() {
     resize();
-    /* The first snow comes in from the top only: every flake starts above the
-       screen, spread out so they arrive one by one. "wait" keeps scrolling from
-       moving a flake that has not come in yet. */
-    near.concat(far).forEach(function (f) { f.y = -rnd(4, H); f.wait = true; });
     lastScroll = window.scrollY; last = performance.now();
     window.addEventListener("resize", function () { resize(); if (still) stillFrame(); });
     if (still) {
