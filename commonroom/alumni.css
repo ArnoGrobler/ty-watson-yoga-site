@@ -810,8 +810,8 @@ a.al-session__btn--join:hover { background: #fff; color: var(--ink); border-colo
 }
 @media (max-width: 640px) { .al-body--dark .al-content .al-schedule--cols .al-session__title { font-size: 13px; } }
 
-/* dark room: Private session is the same glass as the other cards, in midnight indigo */
-.al-body--dark .al-content .al-book-private { background: rgba(8, 11, 33, .78); }
+/* dark room: Private session is a flat light blue (the blue of the small headings), with dark text */
+.al-body--dark .al-content .al-book-private { background: #a3bdd6; border-color: #a3bdd6; }
 
 /* ---------- Snow (commonroom/snow.js): behind the content, never clickable ---------- */
 .al-snow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
@@ -941,3 +941,12 @@ a.al-session__btn--join:hover { background: #fff; color: var(--ink); border-colo
 @media (max-width: 640px) {
   .al-body--dark .al-content .al-schedule--cols .al-session__zones, .al-body--dark .al-content .al-schedule--cols .al-session__title { font-size: 12.5px; letter-spacing: .01em; }
 }
+
+/* dark room: dark text and button on the light blue Private session card */
+.al-body--dark .al-content .al-book-private .al-widget__title,
+.al-body--dark .al-content .al-book-private .al-cta__text,
+.al-body--dark .al-content .al-book-private .al-cta__text a { color: #121a2c; text-decoration-color: currentColor; }
+.al-body--dark .al-content .al-book-private .al-cta__btn { color: #121a2c; border-color: rgba(18, 26, 44, .65); animation-name: al-breathe-light; }
+.al-body--dark .al-content .al-book-private .al-cta__btn:hover, .al-body--dark .al-content .al-book-private .al-cta__btn:focus-visible { background: #121a2c; border-color: #121a2c; color: #f1ebe6; animation: none; }
+@keyframes al-breathe-light { 0%, 100% { background-color: rgba(255, 255, 255, 0); } 50% { background-color: rgba(255, 255, 255, .4); } }
+@media (prefers-reduced-motion: reduce) { .al-body--dark .al-content .al-book-private .al-cta__btn { animation: none; } }
