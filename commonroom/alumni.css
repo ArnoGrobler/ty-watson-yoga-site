@@ -816,7 +816,7 @@ a.al-session__btn--join:hover { background: #fff; color: var(--ink); border-colo
 .al-body--dark .al-content .al-book-private { position: relative; background: rgba(8, 11, 33, .45); border-color: transparent; }
 .al-body--dark .al-content .al-book-private::before {
   content: ""; position: absolute; inset: -1px; padding: .75px; border-radius: inherit; pointer-events: none;
-  background: linear-gradient(145deg, rgba(226, 236, 255, .62), rgba(163, 189, 214, .2) 28%, rgba(163, 189, 214, .09) 58%, rgba(205, 220, 248, .38));
+  background: linear-gradient(145deg, rgba(180, 200, 235, .15), rgba(163, 189, 214, .08) 35%, rgba(163, 189, 214, .04) 65%, rgba(180, 200, 235, .1));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
