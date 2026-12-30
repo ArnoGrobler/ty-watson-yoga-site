@@ -888,3 +888,9 @@ a.al-session__btn--join:hover { background: #fff; color: var(--ink); border-colo
 /* dark room: Dispatches gets the same room as the Bookshelf */
 .al-body--dark .al-content .al-widget:has(> .al-dispatches) { padding: 34px 36px 38px; }
 @media (max-width: 640px) { .al-body--dark .al-content .al-widget:has(> .al-dispatches) { padding: 28px 24px 30px; } }
+
+/* dark room: times centred under the Schedule heading. The -10px cancels half
+   of the 20px gutter that the green dot needs on the left. */
+@media (min-width: 781px) {
+  .al-body--dark .al-schedule--cols .al-session__time, .al-body--dark .al-schedule--cols .al-session__zones { position: relative; left: -10px; text-align: center; }
+}
