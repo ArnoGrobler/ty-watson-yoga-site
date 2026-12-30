@@ -16,36 +16,21 @@
 @keyframes al-breathe-season { 0%, 100% { background-color: transparent; } 50% { background-color: var(--pulse); } }
 .al-season .al-content .al-book-private .al-cta__btn { animation-name: al-breathe-season; }
 
-/* ---------- Spring: early morning, light page ---------- */
+/* ---------- Spring: just before sunrise, deep moss green and muted rose ---------- */
 .al-body--dark.al-spring {
-  color-scheme: light;
-  --ink: #26352c; --black: #26352c;
-  --ink-soft: rgba(38, 53, 44, .74);
-  --hair: rgba(38, 53, 44, .15); --line: rgba(38, 53, 44, .15); --tint: rgba(38, 53, 44, .05);
-  --night: #f6f4ec;
-  --accent: #a1475f; --accent-soft: #a1475f;
-  --accent-edge: rgba(255, 255, 255, .55); --accent-top: rgba(255, 255, 255, .95);
-  --card-tint: rgba(244, 205, 212, .42);
-  --edge-a: rgba(255, 255, 255, .95); --edge-b: rgba(255, 255, 255, .5); --edge-c: rgba(255, 255, 255, .3);
-  --pulse: rgba(161, 71, 95, .16);
-  background-color: #f0efe6;
+  --night: #111a15;
+  --accent: #e3a9b6; --accent-soft: rgba(229, 176, 188, .9);
+  --accent-edge: rgba(226, 190, 196, .09); --accent-top: rgba(226, 190, 196, .17);
+  --card-tint: rgba(62, 24, 38, .42);
+  --edge-a: rgba(236, 190, 200, .18); --edge-b: rgba(236, 190, 200, .09); --edge-c: rgba(236, 190, 200, .05);
+  --pulse: rgba(227, 169, 182, .2);
+  background-color: #111a15;
   background-image:
-    radial-gradient(60% 50% at 6% 0%, rgba(164, 194, 160, .55), transparent 70%),
-    radial-gradient(55% 48% at 96% 14%, rgba(240, 190, 200, .55), transparent 70%),
-    radial-gradient(34% 26% at 82% 110%, rgba(255, 214, 150, .5), transparent 100%),
-    radial-gradient(85% 52% at 82% 112%, rgba(252, 196, 140, .5), rgba(252, 206, 160, .2) 45%, transparent 100%);
+    radial-gradient(62% 52% at 6% 0%, rgba(58, 96, 66, .42), transparent 70%),
+    radial-gradient(55% 48% at 96% 14%, rgba(122, 58, 78, .34), transparent 70%),
+    radial-gradient(85% 40% at 80% 110%, rgba(232, 168, 130, .2), rgba(200, 130, 112, .07) 50%, transparent 100%);
 }
-.al-spring .al-content .al-updates, .al-spring .al-content .al-zoom, .al-spring .al-content .al-widget, .al-spring .al-banner { background: rgba(255, 255, 255, .46); }
-.al-spring .al-content .al-dispatch, .al-spring .al-content .al-file { background: rgba(255, 255, 255, .4); }
-.al-spring .al-content .al-dispatch:hover, .al-spring .al-content .al-file:hover { background: rgba(255, 255, 255, .75); }
-.al-body--dark.al-spring .al-week--locked .al-dispatch::after { background: rgba(248, 246, 240, .5); }
-.al-spring .al-login__input { background: rgba(255, 255, 255, .6); }
-.al-spring .al-login__err { color: #9b2238; }
-.al-spring .al-content .al-cal-btn, .al-spring .al-content .al-cta__btn { border-color: rgba(38, 53, 44, .5); }
-.al-spring .al-content .al-cta__text,
-.al-spring .al-updates > .al-note > .al-note__list > .al-note__item:not(:first-child) .al-note__t { color: rgba(38, 53, 44, .88); }
-.al-spring .al-modal__dialog { background: #f7f5ee; border-color: rgba(38, 53, 44, .12); }
-.al-spring .al-modal__overlay { background: rgba(38, 53, 44, .35); }
+.al-body--dark.al-spring .al-week--locked .al-dispatch::after { background: rgba(20, 32, 25, .5); }
 
 /* ---------- Summer: sunset, evening blue above and the last light on the horizon ---------- */
 .al-body--dark.al-summer {
