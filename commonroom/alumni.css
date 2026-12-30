@@ -916,3 +916,11 @@ a.al-session__btn--join:hover { background: #fff; color: var(--ink); border-colo
 
 /* dark room: "with Ty Watson" in normal case, here and on the password screen */
 .al-body--dark .al-content .al-header__by, .al-body--dark .al-login__by { text-transform: none; font-size: 17px; font-weight: 400; letter-spacing: .01em; }
+
+/* dark room: the room loads from top to bottom, each part fading in as it
+   drops into place (order and timing: alCascade() in the room page). */
+@keyframes al-drop { from { opacity: 0; transform: translateY(-22px); } to { opacity: 1; transform: none; } }
+.al-body--dark .al-drop { animation: al-drop .8s cubic-bezier(.2, .7, .2, 1) backwards; }
+.al-body--dark .al-glass { transition: none; }
+.al-remembered .al-login, .al-remembered .al-sign, .al-remembered .al-links { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .al-body--dark .al-drop { animation: none; } }

@@ -6,9 +6,11 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Winter Series 2027 — Ty Watson Yoga</title>
   <link rel="icon" href="/assets/strap.png" type="image/png">
-  <link rel="stylesheet" href="/commonroom/alumni.css?v=171">
+  <link rel="stylesheet" href="/commonroom/alumni.css?v=172">
 </head>
 <body class="al-body al-body--dark">
+  <!-- Remembered on this device: don't flash the password form while the room decrypts. -->
+  <script>try { if (localStorage.getItem("al-winter2027-pw")) document.body.classList.add("al-remembered"); } catch (x) {}</script>
 
   <div class="al-stage" id="stage">
     <div class="al-glass" id="glass">
@@ -71,7 +73,24 @@
     document.getElementById("glass").classList.add("expanded");
     var content = document.getElementById("content");
     content.hidden = false;
-    content.style.opacity = "1";
+    alCascade();
+  }
+
+  /* Fade the title, cards and footer in one after another, top to bottom.
+     The movement itself is .al-drop in alumni.css. */
+  function alCascade() {
+    document.body.classList.remove("al-remembered");
+    var parts = document.querySelectorAll("#content .al-header__emoji, #content .al-header__title, #content .al-header__by," +
+      " #content .al-banner, #content .al-zoom, #content .al-updates, #content .al-widget, .al-sign, .al-links");
+    [].forEach.call(parts, function (el, i) {
+      el.style.animationDelay = i * 130 + "ms";
+      el.classList.add("al-drop");
+      el.addEventListener("animationend", function done(e) {
+        if (e.target !== el) return;
+        el.classList.remove("al-drop"); el.style.animationDelay = "";
+        el.removeEventListener("animationend", done);
+      });
+    });
   }
 
   function alEnter() {
@@ -82,7 +101,7 @@
       .catch(function () { err.style.display = "block"; });
   }
 
-  /* Login → expand the glass panel and fade the widgets in. */
+  /* Login → fade the form out, then bring the room in from top to bottom. */
   function alOpen() {
     var stage = document.getElementById("stage"), glass = document.getElementById("glass"),
         login = document.getElementById("login"), content = document.getElementById("content");
@@ -92,9 +111,8 @@
       stage.classList.add("expanded");
       glass.classList.add("expanded");
       content.hidden = false;
-      content.style.opacity = "0";
-      requestAnimationFrame(function () { requestAnimationFrame(function () { content.style.opacity = "1"; }); });
       window.scrollTo(0, 0);
+      alCascade();
     }, 320);
   }
 
@@ -104,7 +122,10 @@
     try { pw = localStorage.getItem(AL_KEY); } catch (x) {}
     if (!pw) return;
     alUnlock(pw).then(function (html) { alFill(html, pw); alRevealInstant(); })
-      .catch(function () { try { localStorage.removeItem(AL_KEY); } catch (x) {} });
+      .catch(function () {
+        document.body.classList.remove("al-remembered");
+        try { localStorage.removeItem(AL_KEY); } catch (x) {}
+      });
   })();
 
   /* Everything below runs once the room has been decrypted. */
