@@ -897,3 +897,19 @@ a.al-session__btn--join:hover { background: #fff; color: var(--ink); border-colo
 
 /* dark room: airier lines in the Private session description */
 .al-body--dark .al-content .al-book-private .al-cta__text { line-height: 1.85; }
+
+/* dark room: Dispatches text sized like the other cards. Week = schedule date,
+   small label = note labels, title = a calmer version of the welcome line,
+   byline = schedule subtitle. */
+.al-body--dark .al-content .al-week__label { font-size: 17px; letter-spacing: .04em; }
+.al-body--dark .al-content .al-week__lock { font-size: 12px; gap: 6px; }
+.al-body--dark .al-content .al-week__lock svg { width: 14px; height: 14px; }
+.al-body--dark .al-content .al-dispatches { gap: 32px; }
+.al-body--dark .al-content .al-dispatch { padding: 20px 22px; }
+.al-body--dark .al-content .al-dispatch__kicker { font-weight: 700; letter-spacing: .12em; margin-bottom: 8px; }
+.al-body--dark .al-content .al-dispatch__title { font-size: 20px; font-weight: 400; line-height: 1.35; }
+.al-body--dark .al-content .al-dispatch__by { font-size: 15px; margin-top: 6px; }
+@media (max-width: 640px) {
+  .al-body--dark .al-content .al-dispatch { padding: 18px; }
+  .al-body--dark .al-content .al-dispatch__title { font-size: 18px; }
+}
