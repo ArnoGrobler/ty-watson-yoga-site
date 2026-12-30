@@ -913,3 +913,6 @@ a.al-session__btn--join:hover { background: #fff; color: var(--ink); border-colo
   .al-body--dark .al-content .al-dispatch { padding: 18px; }
   .al-body--dark .al-content .al-dispatch__title { font-size: 18px; }
 }
+
+/* dark room: "with Ty Watson" in normal case, here and on the password screen */
+.al-body--dark .al-content .al-header__by, .al-body--dark .al-login__by { text-transform: none; font-size: 17px; font-weight: 400; letter-spacing: .01em; }
