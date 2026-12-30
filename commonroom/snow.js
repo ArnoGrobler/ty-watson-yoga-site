@@ -1,10 +1,10 @@
 /* Snow for the Winter room.
  *
  * Draws on one canvas BEHIND the page content, so text is never covered.
- * Flakes that meet the top edge of the Notice Board (.al-updates) settle into
- * a drift. The drift is a row of thin columns: snow slides from a column to a
+ * Flakes that meet the top edge of a card settle there into a drift, deepest on
+ * the Notice Board (.al-updates). The drift is a row of thin columns: snow slides from a column to a
  * lower neighbour when the slope is too steep, and whatever slides past the
- * end of the board drops off the side as loose flakes. Now and then an
+ * end of the card drops off the side as loose flakes. Now and then an
  * overloaded end gives way. The cursor ploughs through the drift: a slow pass
  * nudges the snow along, a fast one throws it into the air. Falling flakes near
  * its path are swept along in the same way, then drift back into their fall.
@@ -26,12 +26,10 @@
   document.body.insertBefore(canvas, document.body.firstChild);
   var ctx = canvas.getContext("2d");
 
-  var W = 0, H = 0, small = false, cap = 13;
+  var W = 0, H = 0, small = false;
   var far = [], near = [], loose = [];
-  var h = new Float32Array(0), base = new Float32Array(0);
-  var spill = [0, 0];     // snow pushed past the left / right end, not yet dropped
+  var drifts = new Map(); // one drift per card
   var mouse = { x: 0, y: 0, px: 0, py: 0, on: false };
-  var slide = null, nextSlide = 9;
   var time = 0, lastScroll = window.scrollY, last = 0;
 
   function rnd(a, b) { return a + Math.random() * (b - a); }
@@ -42,7 +40,8 @@
       x: rnd(-40, W + 40), y: anywhere ? rnd(-H, H) : rnd(-60, -5),
       r: isNear ? rnd(1.1, 2.3) : rnd(0.6, 1.3),
       v: isNear ? rnd(24, 44) : rnd(10, 20),
-      vx: 0, vy: 0, p: rnd(0, 6.28), a: isNear ? rnd(0.4, 0.75) : rnd(0.15, 0.35)
+      vx: 0, vy: 0, skip: Math.random() < (isNear ? 0.68 : 0.35) ? 0 : (Math.random() < 0.6 ? 1 : 2),
+      p: rnd(0, 6.28), a: isNear ? rnd(0.4, 0.75) : rnd(0.15, 0.35)
     };
   }
 
@@ -52,96 +51,124 @@
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     small = W <= 780;
-    cap = small ? 9 : 13;
     var nNear = Math.round(Math.min(90, W * 0.055 + 12)), nFar = Math.round(Math.min(80, W * 0.05 + 10));
     while (near.length < nNear) near.push(flake(true, true));
     while (far.length < nFar) far.push(flake(false, true));
     near.length = nNear; far.length = nFar;
   }
 
-  /* The board's top edge. Its rounded corners are part of the surface. */
-  function findBoard() {
-    var el = document.querySelector(".al-content:not([hidden]) .al-updates");
-    if (!el) return null;
-    var b = el.getBoundingClientRect();
-    if (b.width < 60) return null;
-    var n = Math.floor(b.width / COL);
-    if (n !== h.length) {
-      var old = h, r = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0;
-      h = new Float32Array(n); base = new Float32Array(n);
-      for (var i = 0; i < n; i++) {
-        if (old.length) h[i] = old[Math.floor(i * old.length / n)];
-        var x = (i + 0.5) * COL, d = Math.min(x, n * COL - x);
-        base[i] = d < r ? r - Math.sqrt(r * r - (r - d) * (r - d)) : 0;
+  /* Every card that is on the page, with its drift: h = snow depth per column,
+     base = the card's rounded corners, spill = snow pushed past the left / right
+     end and not yet dropped. The Notice Board (first card) holds the deepest. */
+  function findBoards() {
+    var els = document.querySelectorAll(".al-content:not([hidden]) .al-updates, .al-content:not([hidden]) .al-widget");
+    var list = [];
+    for (var e = 0; e < els.length; e++) {
+      var el = els[e], b = el.getBoundingClientRect(), n = Math.floor(b.width / COL);
+      if (n < 20) continue;
+      var d = drifts.get(el);
+      if (!d) {
+        d = { h: new Float32Array(0), base: null, spill: [0, 0], slide: null, nextSlide: rnd(8, 16) };
+        drifts.set(el, d);
       }
+      if (n !== d.h.length) {
+        var old = d.h, r = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0;
+        d.h = new Float32Array(n); d.base = new Float32Array(n);
+        for (var i = 0; i < n; i++) {
+          if (old.length) d.h[i] = old[Math.floor(i * old.length / n)];
+          var x = (i + 0.5) * COL, m = Math.min(x, n * COL - x);
+          d.base[i] = m < r ? r - Math.sqrt(r * r - (r - m) * (r - m)) : 0;
+        }
+      }
+      var main = el.classList.contains("al-updates");
+      d.cap = main ? (small ? 9 : 13) : (small ? 6 : 8);
+      d.gain = main ? 1 : 2.5;     // the lower cards catch fewer flakes, so each counts for more
+      d.x = b.left; d.y = b.top; d.w = n * COL; d.bottom = b.bottom;
+      list.push(d);
     }
-    return { x: b.left, y: b.top, w: n * COL, bottom: b.bottom };
+    return list;
   }
 
   function column(board, x) {
-    return Math.max(0, Math.min(h.length - 1, Math.floor((x - board.x) / COL)));
+    return Math.max(0, Math.min(board.h.length - 1, Math.floor((x - board.x) / COL)));
   }
-  function surface(board, i) { return board.y + base[i] - h[i]; }
+  function surface(board, i) { return board.y + board.base[i] - board.h[i]; }
 
   /* ---------- the drift ---------- */
-  function settle(i, amount) {
+  function settle(board, i, amount) {
     var spread = 9, sum = 0, k, w = [];
     for (k = -spread; k <= spread; k++) { w[k + spread] = Math.exp(-k * k / 30); sum += w[k + spread]; }
     for (k = -spread; k <= spread; k++) {
-      var j = Math.max(0, Math.min(h.length - 1, i + k));
-      h[j] += amount / COL * w[k + spread] / sum;
+      var j = Math.max(0, Math.min(board.h.length - 1, i + k));
+      board.h[j] += amount / COL * w[k + spread] / sum;
     }
   }
 
   function drop(board, side, r) {
-    var out = side ? 1 : -1, i = side ? h.length - 1 : 0;
+    var out = side ? 1 : -1, i = side ? board.h.length - 1 : 0;
     loose.push({
-      x: side ? board.x + board.w + 1 : board.x - 1, y: board.y + base[i] - h[i] + rnd(-3, 3),
-      vx: out * rnd(5, 22), vy: rnd(-4, 6), r: r, a: rnd(0.4, 0.7)
+      x: side ? board.x + board.w + 1 : board.x - 1, y: board.y + board.base[i] - board.h[i] + rnd(-3, 3),
+      vx: out * rnd(5, 22), vy: rnd(-4, 6), r: r, a: rnd(0.4, 0.7), m: 14
     });
   }
 
   function relax(board) {
-    var n = h.length, hold = SLOPE * COL, i, pass, d, move;
+    var n = board.h.length, hold = SLOPE * COL, i, pass, d, move;
     for (pass = 0; pass < 3; pass++) {
       for (i = 0; i < n - 1; i++) {
-        d = (h[i] - base[i]) - (h[i + 1] - base[i + 1]);
-        if (d > hold) { move = Math.min(h[i], (d - hold) * 0.3); h[i] -= move; h[i + 1] += move; }
-        else if (d < -hold) { move = Math.min(h[i + 1], (-d - hold) * 0.3); h[i + 1] -= move; h[i] += move; }
+        d = (board.h[i] - board.base[i]) - (board.h[i + 1] - board.base[i + 1]);
+        if (d > hold) { move = Math.min(board.h[i], (d - hold) * 0.3); board.h[i] -= move; board.h[i + 1] += move; }
+        else if (d < -hold) { move = Math.min(board.h[i + 1], (-d - hold) * 0.3); board.h[i + 1] -= move; board.h[i] += move; }
       }
       for (i = 0; i < 2; i++) {
         var e = i ? n - 1 : 0;
-        if (h[e] > 1.5) { move = (h[e] - 1.5) * 0.3; h[e] -= move; spill[i] += move * COL; }
+        if (board.h[e] > 1.5) { move = (board.h[e] - 1.5) * 0.3; board.h[e] -= move; board.spill[i] += move * COL; }
       }
     }
     for (i = 0; i < 2; i++) {
-      while (spill[i] > 45) { spill[i] -= 45; drop(board, i, rnd(1, 2)); }
+      while (board.spill[i] > 45) { board.spill[i] -= 45; drop(board, i, rnd(1, 2)); }
     }
   }
 
   /* An overloaded end lets go for a moment. */
   function slump(board, dt) {
-    if (!slide) {
-      nextSlide -= dt;
-      if (nextSlide > 0) return;
-      var side = Math.random() < 0.5 ? 0 : 1, probe = side ? h.length - 22 : 21;
-      nextSlide = rnd(9, 18);
-      if (h[probe] > cap * 0.45) slide = { side: side, cols: Math.round(rnd(14, 30)), t: rnd(1.2, 2) };
+    if (!board.slide) {
+      board.nextSlide -= dt;
+      if (board.nextSlide > 0) return;
+      var side = Math.random() < 0.5 ? 0 : 1, probe = side ? board.h.length - 22 : 21;
+      board.nextSlide = rnd(9, 18);
+      if (board.h[probe] > board.cap * 0.45) board.slide = { side: side, cols: Math.round(rnd(14, 30)), t: rnd(1.2, 2) };
       return;
     }
-    slide.t -= dt;
-    for (var k = 0; k < slide.cols && k < h.length; k++) {
-      var i = slide.side ? h.length - 1 - k : k;
-      var take = h[i] * Math.min(1, 0.6 * dt * (1 - k / slide.cols * 0.7));
-      h[i] -= take; spill[slide.side] += take * COL;
+    board.slide.t -= dt;
+    for (var k = 0; k < board.slide.cols && k < board.h.length; k++) {
+      var i = board.slide.side ? board.h.length - 1 - k : k;
+      var take = board.h[i] * Math.min(1, 0.6 * dt * (1 - k / board.slide.cols * 0.7));
+      board.h[i] -= take; board.spill[board.slide.side] += take * COL;
     }
-    if (slide.t <= 0) slide = null;
+    if (board.slide.t <= 0) board.slide = null;
   }
 
   function land(board, f) {
     var i = column(board, f.x), amount = f.r * f.r * PACK;
-    if (h[i] < cap * rnd(0.8, 1.1)) settle(i, amount);
-    else spill[i < h.length / 2 ? 0 : 1] += amount * 0.4;   // full: it leaves at the end
+    if (board.h[i] < board.cap * rnd(0.8, 1.1)) settle(board, i, amount * board.gain);
+    else board.spill[i < board.h.length / 2 ? 0 : 1] += amount * 0.4;   // full: it leaves at the end
+  }
+
+  /* Has this flake just reached the top of a card? It settles there, unless it
+     is one of those falling further back, which pass behind and land lower. */
+  function caught(boards, f, before) {
+    for (var b = 0; b < boards.length; b++) {
+      var board = boards[b];
+      if (f.x <= board.x || f.x >= board.x + board.w) continue;
+      var top = surface(board, column(board, f.x));
+      if (before <= top + 2 && f.y >= top) {
+        if (f.skip > 0) { f.skip--; f.y = Math.max(f.y, top + 3); return false; }
+        if (top > -4) land(board, f);
+        return true;
+      }
+    }
+    return false;
   }
 
   /* ---------- the cursor ---------- */
@@ -153,10 +180,9 @@
 
   function push(board, dt) {
     var x0 = mouse.px, y0 = mouse.py, dx = mouse.x - x0, dy = mouse.y - y0;
-    mouse.px = mouse.x; mouse.py = mouse.y;
     var dist = Math.sqrt(dx * dx + dy * dy);
     if (!mouse.on || dist < 0.5) return;
-    var speed = Math.min(dist / dt, 3200), n = h.length;
+    var speed = Math.min(dist / dt, 3200), n = board.h.length;
     var force = Math.min(1, speed / 1600);          // 0 = barely moving, 1 = a hard swipe
     var dir = Math.abs(dx) < 0.5 ? 0 : (dx > 0 ? 1 : -1);
     var steps = Math.max(1, Math.ceil(dist / COL));
@@ -168,12 +194,12 @@
       var x = x0 + dx * q / steps, y = y0 + dy * q / steps;
       if (x < board.x - 6 || x > board.x + board.w + 6) continue;
       var c = column(board, x);
-      if (y < surface(board, c) - 7 || y > board.y + base[c] + 12) continue;
+      if (y < surface(board, c) - 7 || y > board.y + board.base[c] + 12) continue;
       for (var k = -reach; k <= reach; k++) {
         var i = c + k;
-        if (i < 0 || i >= n || h[i] < 0.3) continue;
-        var take = h[i] * grip * (1 - Math.abs(k) / (reach + 1)), mass = take * COL;
-        h[i] -= take;
+        if (i < 0 || i >= n || board.h[i] < 0.3) continue;
+        var take = board.h[i] * grip * (1 - Math.abs(k) / (reach + 1)), mass = take * COL;
+        board.h[i] -= take;
         /* the faster the pass, the more of it goes up instead of along */
         var thrown = mass * Math.max(0, force - 0.2) * 0.8;
         if (thrown > 0 && Math.random() < thrown / 14) {
@@ -185,8 +211,8 @@
           var side = to < 0 ? 0 : 1;
           if (force > 0.2 && Math.random() < mass / 14) puff(side ? board.x + board.w + 2 : board.x - 2,
             board.y - rnd(0, 6), dir * rnd(20, 60 + force * 170), -rnd(0, 20 + force * 50), 0);
-          else spill[side] += mass * 0.5;
-        } else if (h[to] < cap * 2.6) h[to] += mass / COL;
+          else board.spill[side] += mass * 0.5;
+        } else if (board.h[to] < board.cap * 2.6) board.h[to] += mass / COL;
         else puff(board.x + to * COL, surface(board, to) - 2, dir * rnd(10, 60), -rnd(15, 50), mass);
       }
     }
@@ -224,16 +250,18 @@
     time += dt;
     var wind = Math.sin(time * 0.13) * 9 + Math.sin(time * 0.31 + 1) * 5;
     var scroll = window.scrollY, moved = scroll - lastScroll; lastScroll = scroll;
-    var board = findBoard(), i, f;
+    var boards = findBoards(), i, f, b;
 
     stir(far, 0.45, dt); stir(near, 1, dt); stir(loose, 1, dt);
-    if (!board) { mouse.px = mouse.x; mouse.py = mouse.y; }
 
     for (i = 0; i < far.length; i++) {
       f = far[i]; ease(f, dt);
+      var was = f.y;
       f.x += (wind * 0.5 + Math.sin(time * 0.5 + f.p) * 5 + f.vx) * dt;
-      f.y += (f.v + f.vy) * dt - moved * 0.35;
-      if (f.y > H + 10) { f.y -= H + 20; f.x = rnd(-40, W + 40); }
+      f.y += (f.v + f.vy) * dt;
+      if (caught(boards, f, was)) { far[i] = flake(false); continue; }
+      f.y -= moved * 0.35;
+      if (f.y > H + 10) far[i] = flake(false);
       else if (moved > 0 && f.y < -H) f.y += H * 2;
     }
 
@@ -242,32 +270,32 @@
       var before = f.y;
       f.x += (wind + Math.sin(time * 0.7 + f.p) * 9 + f.vx) * dt;
       f.y += (f.v + f.vy) * dt;
-      if (board && f.x > board.x && f.x < board.x + board.w) {
-        var top = surface(board, column(board, f.x));
-        if (before <= top + 2 && f.y >= top) { land(board, f); near[i] = flake(true); continue; }
-        if (top > 0 && f.y > top && f.y < board.bottom) { near[i] = flake(true); continue; }
-      }
+      if (caught(boards, f, before)) { near[i] = flake(true); continue; }
       f.y -= moved;
       if (f.y > H + 10) near[i] = flake(true);
       else if (moved > 0 && f.y < -80) { f.y = rnd(0, H); f.x = rnd(-40, W + 40); }
     }
 
-    if (board) { push(board, dt); slump(board, dt); relax(board); }
+    for (b = 0; b < boards.length; b++) { push(boards[b], dt); slump(boards[b], dt); relax(boards[b]); }
+    mouse.px = mouse.x; mouse.py = mouse.y;
 
     for (i = loose.length - 1; i >= 0; i--) {
       f = loose[i];
       f.vy = Math.min(f.vy + 70 * dt, 72); f.vx *= 1 - 0.6 * dt;
       var from = f.y;
       f.x += (f.vx + wind * 0.3) * dt; f.y += f.vy * dt;
-      /* thrown snow that comes down on the board joins the drift again */
-      if (board && f.vy > 0 && f.x > board.x && f.x < board.x + board.w) {
-        var c = column(board, f.x), top2 = surface(board, c);
-        if (from <= top2 + 3 && f.y >= top2) { if (f.m) settle(c, f.m); loose.splice(i, 1); continue; }
+      /* loose snow that comes down on a card joins the drift there */
+      for (b = 0; b < boards.length; b++) {
+        var board = boards[b];
+        if (f.vy <= 0 || f.x <= board.x || f.x >= board.x + board.w) continue;
+        var c = column(board, f.x), top = surface(board, c);
+        if (from <= top + 3 && f.y >= top) { if (f.m) settle(board, c, f.m); break; }
       }
+      if (b < boards.length) { loose.splice(i, 1); continue; }
       f.y -= moved;
       if (f.y > H + 20) loose.splice(i, 1);
     }
-    return board;
+    return boards;
   }
 
   /* ---------- drawing ---------- */
@@ -291,26 +319,26 @@
   }
 
   function drawDrift(board) {
-    var n = h.length, i;
-    if (!n || board.y < -40 || board.y - cap * 2 > H) return;
+    var n = board.h.length, i;
+    if (!n || board.y < -40 || board.y - board.cap * 2 > H) return;
     ctx.beginPath();
-    ctx.moveTo(board.x, board.y + base[0]);
+    ctx.moveTo(board.x, board.y + board.base[0]);
     for (i = 0; i < n; i++) {
-      var a = h[Math.max(0, i - 1)], c = h[Math.min(n - 1, i + 1)];
-      ctx.lineTo(board.x + (i + 0.5) * COL, board.y + base[i] - (a + h[i] * 2 + c) / 4);
+      var a = board.h[Math.max(0, i - 1)], c = board.h[Math.min(n - 1, i + 1)];
+      ctx.lineTo(board.x + (i + 0.5) * COL, board.y + board.base[i] - (a + board.h[i] * 2 + c) / 4);
     }
-    ctx.lineTo(board.x + board.w, board.y + base[n - 1]);
-    for (i = n - 1; i >= 0; i--) ctx.lineTo(board.x + (i + 0.5) * COL, board.y + base[i]);
+    ctx.lineTo(board.x + board.w, board.y + board.base[n - 1]);
+    for (i = n - 1; i >= 0; i--) ctx.lineTo(board.x + (i + 0.5) * COL, board.y + board.base[i]);
     ctx.closePath();
-    var g = ctx.createLinearGradient(0, board.y - cap, 0, board.y + 8);
+    var g = ctx.createLinearGradient(0, board.y - board.cap, 0, board.y + 8);
     g.addColorStop(0, "rgba(232, 240, 248, .82)"); g.addColorStop(1, "rgba(170, 193, 216, .28)");
     ctx.fillStyle = g; ctx.fill();
   }
 
-  function draw(board) {
+  function draw(boards) {
     ctx.clearRect(0, 0, W, H);
     if (!still) { dots(far); dots(near); }
-    if (board) drawDrift(board);
+    for (var b = 0; b < boards.length; b++) drawDrift(boards[b]);
     dots(loose);
   }
 
@@ -323,14 +351,16 @@
 
   /* Reduced motion: a settled drift, redrawn only when the page moves. */
   function stillFrame() {
-    var had = h.length, board = findBoard();
-    if (board && !had) {
-      for (var i = 0; i < h.length; i++) {
-        var edge = Math.min(i, h.length - 1 - i) * COL * SLOPE;
-        h[i] = Math.max(0, Math.min(edge, cap * (0.6 + 0.12 * Math.sin(i * 0.05) + 0.08 * Math.sin(i * 0.13))));
+    var boards = findBoards();
+    boards.forEach(function (board) {
+      if (board.set === board.h.length) return;
+      board.set = board.h.length;
+      for (var i = 0; i < board.set; i++) {
+        var edge = Math.min(i, board.set - 1 - i) * COL * SLOPE;
+        board.h[i] = Math.max(0, Math.min(edge, board.cap * (0.6 + 0.12 * Math.sin(i * 0.05) + 0.08 * Math.sin(i * 0.13))));
       }
-    }
-    draw(board);
+    });
+    draw(boards);
   }
 
   resize();
