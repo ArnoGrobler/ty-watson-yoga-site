@@ -884,3 +884,7 @@ a.al-session__btn--join:hover { background: #fff; color: var(--ink); border-colo
 .al-body--dark .al-content .al-books > :first-child { margin-left: auto; }
 .al-body--dark .al-content .al-books > :last-child { margin-right: auto; }
 .al-body--dark .al-content .al-dispatches > .al-cta__text { width: 100%; max-width: none; text-align: center; }
+
+/* dark room: Dispatches gets the same room as the Bookshelf */
+.al-body--dark .al-content .al-widget:has(> .al-dispatches) { padding: 34px 36px 38px; }
+@media (max-width: 640px) { .al-body--dark .al-content .al-widget:has(> .al-dispatches) { padding: 28px 24px 30px; } }
