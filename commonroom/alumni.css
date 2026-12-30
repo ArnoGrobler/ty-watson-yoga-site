@@ -888,3 +888,10 @@ a.al-session__btn--join:hover { background: #fff; color: var(--ink); border-colo
 /* dark room: Dispatches gets the same room as the Bookshelf */
 .al-body--dark .al-content .al-widget:has(> .al-dispatches) { padding: 34px 36px 38px; }
 @media (max-width: 640px) { .al-body--dark .al-content .al-widget:has(> .al-dispatches) { padding: 28px 24px 30px; } }
+
+/* dark room: the welcome is signed "— Ty" underneath, in place of the
+   "A note from Ty" label above it (still there for screen readers).
+   Delete this block to go back to the label. */
+.al-body--dark .al-updates > .al-note > .al-note__list > .al-note__item:first-child { position: relative; }
+.al-body--dark .al-updates > .al-note > .al-note__list > .al-note__item:first-child .al-note__k { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.al-body--dark .al-updates > .al-note > .al-note__list > .al-note__item:first-child::after { content: "\2014\00a0Ty"; font-size: 18px; line-height: 1.4; color: var(--accent-soft); }
