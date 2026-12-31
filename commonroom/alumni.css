@@ -950,3 +950,7 @@ a.al-session__btn--join:hover { background: #fff; color: var(--ink); border-colo
 @media (max-width: 640px) {
   .al-body--dark .al-content .al-schedule--cols .al-session__zones, .al-body--dark .al-content .al-schedule--cols .al-session__title { font-size: 12.5px; letter-spacing: .01em; }
 }
+
+/* line under the Join Zoom button while it is still greyed out */
+.al-schedule--cols .al-session__hint { grid-column: 1 / -1; justify-self: end; margin-top: 8px; font-family: var(--read, inherit); font-size: 14px; line-height: 1.4; letter-spacing: .025em; color: var(--ink-soft); }
+@media (max-width: 780px) { .al-schedule--cols .al-session__hint { justify-self: center; text-align: center; } }
