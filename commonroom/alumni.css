@@ -954,3 +954,6 @@ a.al-session__btn--join:hover { background: #fff; color: var(--ink); border-colo
 /* line under the Join Zoom button while it is still greyed out */
 .al-schedule--cols .al-session__hint { grid-column: 1 / -1; justify-self: end; margin-top: 8px; font-family: var(--read, inherit); font-size: 14px; line-height: 1.4; letter-spacing: .025em; color: var(--ink-soft); }
 @media (max-width: 780px) { .al-schedule--cols .al-session__hint { justify-self: center; text-align: center; } }
+
+/* bookshelf: a small plain-text label under a book (Short read, Short stories, Non-fic), lined up along the bottom of the row */
+.al-content .al-book__tag { margin-top: auto; padding-top: 10px; font-family: var(--read, inherit); font-size: 13px; line-height: 1.3; letter-spacing: .025em; color: var(--accent, var(--ink-soft)); }
